@@ -37,6 +37,10 @@
   #calls .nums { display: grid; grid-template-columns: repeat(4, 36px); gap: 4px; } #calls .nums button { height: 34px; }
   #calls button { display: grid; place-items: center; align-content: center; height: 36px; padding: 0; border: 0; border-radius: 8px; background: #2a3350; color: #fff; font: 800 15px system-ui, sans-serif; line-height: 1; cursor: pointer; }
   #calls button small { font-size: 9px; font-weight: 600; opacity: .75; } #calls button.on { background: #ffd23d; color: #141a2c; }
+  #signal { position: absolute; z-index: 3; left: 50%; top: 74px; width: 34px; margin-left: -17px; fill: none; stroke: #ffd23d; stroke-width: 2.2; stroke-linecap: round; animation: wait 1s ease-in-out infinite alternate; pointer-events: none; } #signal[hidden] { display: none; } @keyframes wait { to { opacity: .25; } }
+  #rota { position: absolute; z-index: 3; right: 10px; top: 62px; display: grid; grid-template-columns: repeat(3, 49px); gap: 4px; padding: 5px; border-radius: 12px; background: #0d1120; } #rota[hidden], .replay #rota { display: none; } /* 6v6: your six, laid out like the court */
+  #rota button { height: 50px; padding: 0; border: 0; border-radius: 8px; background: #2a3350; color: #fff; font: 800 16px system-ui, sans-serif; cursor: pointer; } #rota .on, #corner #bRota.on { background: #ffd23d; color: #141a2c; } #rota .next { box-shadow: inset 0 0 0 3px #ffd23d; }
+  #corner #bRota { display: none; padding: 0; } .six #corner #bRota { display: block; } .replay #corner #bRota { display: none; } #bRota b { font: 800 16px system-ui, sans-serif; } #calls button.no { opacity: .3; } .six #calls [data-s] { visibility: hidden; }
   #bCalls { padding: 0 !important; } #bCalls b { font: 800 19px system-ui, sans-serif; } #corner #bCalls.on { background: #ffd23d; color: #141a2c; } .replay #bCalls { display: none; }
   #menu { position: absolute; z-index: 6; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #0d1120e0; color: #fff; font: 15px/1.45 system-ui, sans-serif; }
   #menu h1 { margin: 0; font-size: 44px; } #menu div { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; } 
@@ -45,7 +49,7 @@
   #menu button b { display: block; font-size: 22px; color: #fff; } #menu button.on { border-color: #ffd23d; }
   #tune button.on { background: #ffd23d; color: #141a2c; }
   .touch #menu { gap: 12px; padding: 10px 16px; box-sizing: border-box; } .touch #menu h1 { font-size: 30px; line-height: 1.1; }
-  .touch #menu div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 860px; }
+  .touch #menu div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 980px; }
   .touch #menu div button { width: auto; min-height: 128px; padding: 14px; font-size: 13px; display: block; border-color: transparent; } .touch #menu div button b { font-size: 18px; }
   .touch #menu .ico { width: 64px; height: 64px; margin: 0 auto 8px; color: #ffd23d; } .touch #menu div button { text-align: center; } .touch #menu div button b { margin: 0; }
   .touch #tune small, .touch #tune .tabs span { display: none !important; } .touch #tune .tabs div { margin: 0; } .ib svg { display: block; width: 22px; height: 22px; margin: auto; }
@@ -79,6 +83,14 @@
   #pad button { display: grid; place-items: center; padding: 0; margin: 0; box-sizing: border-box; border: 2px solid #ffffff38; background: #0d11208c; color: #fff; font: 700 15px system-ui, sans-serif; pointer-events: none; }
   #acts { position: absolute; right: 14px; bottom: var(--lift, 80px); display: flex; align-items: flex-end; gap: 10px; } /* the action button with Set above it, and four shots, always in the same place: what you can't use right now goes grey */
   #bCall { position: absolute; left: 7px; bottom: 80px; width: 56px; height: 56px; border-radius: 50%; } #pad #bCall.held { background: #ffc83d; border-color: #ffc83d; color: #141a2c; --cut: #ffc83d; } #pad #bCall.go { background: #7dff8a; border-color: #7dff8a; color: #0b2a12; --cut: #7dff8a; }
+  #link .page.host { gap: 7px; }
+  .coop #bCall { display: none; } #pad .pk { display: none; } .coop #pad .pk { display: grid; } /* co-op: one button in two halves, a friend on each */
+  #bPickL, #bPickR { position: absolute; left: 0; bottom: 80px; width: 34px; height: 42px; } #bPickR { left: 36px; }
+  #stage .pk { border: 0; border-radius: 21px 0 0 21px; font: 800 20px system-ui, sans-serif; } #stage #bPickR, #pickKeys span + span .pk { border-radius: 0 21px 21px 0; }
+  #stage .pk.off { opacity: .38; filter: none; } #stage .pk.pick { box-shadow: inset 0 0 0 3px #fff; }
+  #pickKeys { position: absolute; z-index: 2; right: 18px; bottom: 18px; display: flex; gap: 2px; text-align: center; pointer-events: none; } #pickKeys[hidden] { display: none; }
+  #pickKeys .pk { display: grid; place-items: center; width: 44px; height: 46px; margin-bottom: 6px; } #pickKeys kbd { padding: 2px 6px; border-radius: 5px; background: #0d1120c0; color: #fff; font: 700 12px system-ui, sans-serif; } .coop #shotKeys { bottom: 104px; }
+  .coop #corner #bCalls.on { background: #3a4568; color: #fff; } .coop #corner #bCalls.mine { background: var(--me); color: var(--ink); } .coop #calls button.on { background: var(--me); color: var(--ink); } .coop #calls [data-s] { visibility: hidden; }
   #bJump { width: 70px; height: 70px; border-radius: 50%; } #pad #bJump svg { width: 42px; height: 42px; }
   #pad #bJump.held { background: #ffc83d; border-color: #ffc83d; color: #141a2c; --cut: #ffc83d; }
   #pad #bJump.go { background: #7dff8a; border-color: #7dff8a; color: #0b2a12; --cut: #7dff8a; }
@@ -111,14 +123,19 @@
   <div id="acts">
     <button id="bJump" data-k="Space" tabindex="-1"></button>
     <button id="bCall" data-k="KeyE" tabindex="-1" class="off" aria-label="Set the second ball yourself"></button>
+    <button id="bPickL" data-k="KeyQ" tabindex="-1" class="pk off" aria-label="Set the friend in this colour"></button><button id="bPickR" data-k="KeyE" tabindex="-1" class="pk off" aria-label="Set the friend in this colour"></button>
     <div id="shots"></div>
   </div>
 </div>
 <div id="drawer"><header><b></b><button class="reset ib" aria-label="Reset sliders" title="Reset sliders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M5 4v4.500h4.500"/></svg></button><button class="done ib" aria-label="Hide settings" title="Hide settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="tune"></div></div>
 <div id="calls" hidden></div>
+<div id="rota" hidden></div>
+<svg id="signal" viewBox="0 0 24 24" hidden role="img" aria-label="Waiting for the connection"><path d="M3 9.5a13 13 0 0 1 18 0M6.3 13a8.2 8.2 0 0 1 11.4 0M9.6 16.4a3.6 3.6 0 0 1 4.8 0"/><circle cx="12" cy="19.4" r="1.3"/></svg>
+<div id="pickKeys" aria-hidden="true" hidden><span><b class="pk"></b><kbd>Q</kbd></span><span><b class="pk"></b><kbd>E</kbd></span></div>
 <div id="shotKeys" class="key" aria-hidden="true" hidden></div>
 <div id="corner">
   <button id="bReplay" aria-label="Replay the last point from their side" hidden><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.200-5.300M4.500 4v4h4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></button>
+  <button id="bRota" aria-label="Choose your player"><b>OH</b></button>
   <button id="bCalls" aria-label="Setter calls"><b>1</b></button>
   <button id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
   <button id="bMenu" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button>
@@ -129,6 +146,7 @@
   <button data-mode="train"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="n" d="M2 28.5H30M8 28.5V20"/><path d="M8 15.5V21" stroke-width="3.4"/><path class="t" d="M2.5 2.5L24.3 27.9L29.7 22.1Z"/><circle class="f" cx="27" cy="25" r="3.8"/></svg><b>Training</b></button>
   <button data-mode="serve"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="23" cy="4.4" r="3.6"/><path class="s" d="M20.8 3.7A2.2 2.2 0 0 0 24.4 6.2" stroke-width="1.2"/><circle class="f" cx="12.500" cy="9.500" r="3.600"/><path stroke-width="3.2" d="M12.500 14.500V23M12.500 15.500l6.500-4.500M12.500 15.500L9 21M12.500 23L10 30.500M12.500 23l2.500 7.500"/><path class="n" d="M21.200 10.300l.9-1.400"/></svg><b>Serving</b></button>
   <button data-mode="three"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="16" cy="4.2" r="3.2"/><path class="s" d="M14.0 3.6A2.0 2.0 0 0 0 17.2 5.8" stroke-width="1.0"/><path class="n" d="M2 30.500H30M16 30.500V22"/><path d="M16 15.500v7" stroke-width="3.200"/><path d="M5.500 13C9 5 12 4 13 4M19 4c1 0 4 1 7.500 9" stroke-width="2.400" stroke-dasharray=".1 3.800"/><circle class="f" cx="5.5" cy="17" r="2.600"/><path stroke-width="2.800" d="M5.5 20.500v5M5.5 25.500l-2 4.500M5.5 25.500l2 4.500"/><circle class="f" cx="26.5" cy="17" r="2.600"/><path stroke-width="2.800" d="M26.5 20.500v5M26.5 25.500l-2 4.500M26.5 25.500l2 4.500"/></svg><b>3v3 rally</b></button>
+  <button data-mode="six"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="n" d="M2 16H30"/><circle class="f" cx="7" cy="5" r="2.7"/><circle class="f" cx="16" cy="5" r="2.7"/><circle class="f" cx="25" cy="5" r="2.7"/><circle class="f" cx="7" cy="11" r="2.7"/><circle class="f" cx="16" cy="11" r="2.7"/><circle class="f" cx="25" cy="11" r="2.7"/><circle class="f" cx="7" cy="21" r="2.7"/><circle class="f" cx="16" cy="21" r="2.7"/><circle class="f" cx="25" cy="21" r="2.7"/><circle class="f" cx="7" cy="27" r="2.7"/><circle class="f" cx="16" cy="27" r="2.7"/><circle class="f" cx="25" cy="27" r="2.7"/></svg><b>6v6</b></button>
   <button data-mode="net"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="8" cy="8" r="3.6"/><circle class="f" cx="24" cy="8" r="3.6"/><path stroke-width="3.2" d="M8 14V22M8 22L5 29M8 22l3 7M24 14V22M24 22l-3 7M24 22l3 7M8 15.500L16 11 24 15.500"/></svg><b>Play together</b></button>
 </div><button class="full" id="bFull" hidden>Full screen</button></div>
 </div>
@@ -214,16 +232,18 @@ let MODE = '';                           // '' is the menu, then 'serve' or 'thr
 let TRAIN = false;                       // training: a ball to pass, then the set and your hit
 let net = null;                          // a match with a friend: see "playing with a friend" near the end. null: just you
 const vs = () => !!net && net.mode === 'vs', coop = () => !!net && net.mode === 'coop';
-const foeAI = () => !net || (coop() && net.host), crewAI = () => !coop() || net.host; // does this device play the three opponents, and your own setter?
+const SEATS = ['#ffc83d', '#4fae6e', '#9a7fd6'], CPU = '#3d8bff';          // co-op: player 1, 2 and 3 have the same colour on every screen. Blue is always the computer
+const shirt = (p) => { if (six()) return shirt6(p); if (!coop()) return p === me ? SEATS[0] : CPU; const s = net.at.indexOf(p); return s === net.cpu ? CPU : SEATS[s]; };
+const foeAI = () => !net || (coop() && net.host), crewAI = () => !coop() || (net.host && net.cpu >= 0); // does this device play the three opponents, and your own setter?
 const mayCall = () => !net || (vs() ? ball.z > 0 && !(ball.wide && phase === 'in' && phaseT < 1.5) : net.host || ourServe);              // does this device decide a ball that lands? Versus: whoever's side it is on, but a ball round the antenna is called by who hit it. Co-op: the host
 let ourServe = false;                    // 3v3: it is your serve, until you hit it
 const serveDrill = () => MODE === 'serve', serveMode = () => serveDrill() || ourServe;
-const three = () => MODE === 'three', passMode = () => MODE === 'pass' || three(); // the 3v3 rally is built on the passing drill
+const six = () => MODE === 'six', three = () => MODE === 'three' || six(), passMode = () => MODE === 'pass' || three(); // the 3v3 rally is built on the passing drill
 const attackOn = () => three() || TRAIN, passersOn = () => serveDrill() || (!three() && SET.passers === 'on'), blockerOn = () => !serveMode() && SET.blocker === 'on' && (!three() || swapped);
 
 // ---------- input ----------
 const held = new Set(); let pressed = new Set(), released = new Set();
-const GAME_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyU', 'KeyI', 'KeyO', 'KeyJ', 'KeyK', 'KeyL', 'KeyE', 'ShiftLeft', 'ShiftRight']; // E calls the second ball in 3v3, where it is not a setting
+const GAME_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyU', 'KeyI', 'KeyO', 'KeyJ', 'KeyK', 'KeyL', 'KeyE', 'KeyQ', 'ShiftLeft', 'ShiftRight']; // E calls the second ball in 3v3, where it is not a setting
 // Top row deep, home row short. dir is relative to the player: left, straight ahead, right. Shift makes it a tip.
 const HIT = {
   KeyU: { dir: -1, deep: true }, KeyI: { dir: 0, deep: true }, KeyO: { dir: 1, deep: true },
@@ -347,13 +367,14 @@ function refresh(dir = 1) {
 const callsEl = $('calls'), bCalls = $('bCalls');
 callsEl.innerHTML = `<div class="nums">${CALL_ORDER.map((n) => n === 'side' ? '<button data-s aria-label="Which side you defend"></button>' : `<button data-c="${n}" aria-label="Call ${n}: ${CALLS[n].note}"><b>${n}</b><small>${CALLS[n].name}</small></button>`).join('')}</div>`;
 function syncCalls() {
-  callsEl.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === SET.call));
+  const now6 = open6(SET.call) ? SET.call : SET.call === 'C' ? '7' : 'C'; // 6v6: a play without a hitter in this rotation goes to the same player from their own row
+  callsEl.querySelectorAll('[data-c]').forEach((b) => { b.classList.toggle('on', b.dataset.c === now6); b.classList.toggle('no', !open6(b.dataset.c)); });
   const side = callsEl.querySelector('[data-s]'); side.innerHTML = `<b>${SET.side === 'left' ? 'L' : 'R'}</b><small>side</small>`;
-  bCalls.querySelector('b').textContent = SET.call;
+  bCalls.querySelector('b').textContent = now6;
 }
-const chooseCall = (n) => { SET.call = String(n); remember('call', SET.call); syncCalls(); };
-const chooseSide = (v) => { SET.side = v; if (net) net.send({ k: 'side', v }); else remember('side', v); syncCalls(); };
-const openCalls = (open) => { callsEl.hidden = !open; bCalls.classList.toggle('on', open); };
+const chooseCall = (n) => { if (!open6(String(n))) return; SET.call = String(n); remember('call', SET.call); syncCalls(); };
+const chooseSide = (v) => { if (coop() || six()) return; /* there you stand wherever you like */ SET.side = v; if (net) net.send({ k: 'side', v }); else remember('side', v); syncCalls(); };
+const openCalls = (open) => { callsEl.hidden = !open; bCalls.classList.toggle('on', open); if (open && !$('rota').hidden) openRota(false); };
 callsEl.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) chooseCall(b.dataset.c); else chooseSide(SET.side === 'left' ? 'right' : 'left'); b.blur(); };
 bCalls.onclick = () => { openCalls(callsEl.hidden); bCalls.blur(); };
 for (const n of '12345678') KEYS['Digit' + n] = () => chooseCall(n);
@@ -372,16 +393,16 @@ cards.forEach((b, i) => { b.onclick = () => { startAudio(); b.blur(); start(i); 
 function start(i) {
   showCard(i); if (cards[i].dataset.mode === 'net') return openLink();
   MODE = cards[i].dataset.mode; remember('mode', MODE); TRAIN = MODE === 'train'; if (TRAIN) MODE = 'pass'; // training: pass, set and hit
-  menu.style.display = 'none'; root.classList.add('playing'); openDrawer(false); letGo(); resetPlay(); showTab(tab);
+  menu.style.display = 'none'; root.classList.add('playing'); root.classList.toggle('six', six()); openRota(false); openDrawer(false); letGo(); resetPlay(); showTab(tab);
 }
 function showTab(t) { tab = net ? 'you' : t; refresh(); } // with a friend, everyone plays by the same rules
-function openMenu() { if (replay) watch(); if (net) leaveNet(); MODE = ''; TRAIN = false; openCalls(false); ourServe = false; held.clear(); letGo(); menu.style.display = 'flex'; root.classList.remove('playing'); }
+function openMenu() { if (replay) watch(); if (net) leaveNet(); MODE = ''; TRAIN = false; openCalls(false); openRota(false); root.classList.remove('six'); ourServe = false; held.clear(); letGo(); menu.style.display = 'flex'; root.classList.remove('playing'); }
 addEventListener('keydown', (e) => {
   if (linkOpen()) { if (e.code === 'Escape') { e.preventDefault(); if (lk) openLink(); else shutLink(); } return; }
   if (!MODE) {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'Tab'].includes(e.code)) { e.preventDefault(); showCard((card + (['ArrowLeft', 'KeyA'].includes(e.code) ? cards.length - 1 : 1)) % cards.length); }
-    else if (['Enter', 'NumpadEnter', 'Space', 'Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) { e.preventDefault(); startAudio(); start(e.code.startsWith('Digit') ? e.code.at(-1) - 1 : card); }
+    else if (['Enter', 'NumpadEnter', 'Space', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)) { e.preventDefault(); startAudio(); start(e.code.startsWith('Digit') ? e.code.at(-1) - 1 : card); }
     return;
   }
   if (e.code === 'Escape') return openMenu();
@@ -429,7 +450,7 @@ const local = (e) => turned ? [e.clientY, innerWidth - e.clientX] : [e.clientX, 
 function buttonAt(e, slack) {
   let best = null, near = slack;
   for (const b of padKeys) {
-    const r = b.getBoundingClientRect(); if (!r.width || b.classList.contains('off')) continue;
+    const r = b.getBoundingClientRect(); if (!r.width || (b.classList.contains('off') && !picks.includes(b))) continue; // a teammate's half also counts a moment too early
     const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
     if (d <= near && (!best || d < near)) { near = d; best = b; }
   }
@@ -465,11 +486,11 @@ pad.addEventListener('pointerdown', (e) => {
     if ([...fingers.values()].some((o) => o.kind === 'stick')) return;
     f.kind = 'stick'; f.x = clamp(x, 56, W); f.y = clamp(y, 56, H - 56); fingers.set(e.pointerId, f); stickEl.classList.add('on'); stick.on = true; return moveStick(f, x, y);
   }
-  const near = buttonAt(e, 45), b = f.b = buttonAt(e, 18) || (near === bJump || near === bCall ? near : null); if (!b) return; // these two are pressed without looking, so near is good enough
+  const near = buttonAt(e, 45), b = f.b = buttonAt(e, 18) || (near === bJump || near === bCall || picks.includes(near) ? near : null); if (!b) return; // these two are pressed without looking, so near is good enough
   const k = b.dataset.k; fingers.set(e.pointerId, f);
   const act = b === bJump && padAction();
   if (act === 'Dive') { f.kind = 'dive'; pressed.add('Dive'); b.classList.add('held'); }
-  else if (b === bCall) { f.kind = 'call'; pressed.add('KeyE'); }
+  else if (b === bCall || picks.includes(b)) { f.kind = 'call'; pressed.add(k); }
   else if (act) { f.kind = 'jump'; touchSpace = true; held.add(k); pressed.add(k); }
   else grab(f, b);
 });
@@ -506,12 +527,12 @@ function syncPad() {
   const label = padAction(), idle = false, on = new Set([...fingers.values()].filter((f) => f.kind === 'shot').map((f) => f.b)), keys = padKeys.map((b) => +on.has(b)).join('');
   const tossNow = serve && toss.hold === null && !toss.back;                     // the words are gone, so the buttons light up instead
   const call = callable(), mine = called && secondUp();
-  const state = [label, call, mine, cueShot, tossNow, dives, label, idle, keys, cueJump, phase === 'final', serveMode(), attackOn(), MODE].join('|');
+  const none = noHit() && !serve, state = [label, call, mine, none, cueShot, tossNow, dives, label, idle, keys, cueJump, phase === 'final', serveMode(), attackOn(), MODE].join('|');
   if (state === padState) return; padState = state;
   $('acts').classList.toggle('serve', serveMode());
   bJump.innerHTML = ICON[label]; bJump.setAttribute('aria-label', label); bJump.classList.toggle('dim', idle); bJump.classList.toggle('go', cueJump || block || tossNow);
   bCall.classList.toggle('off', !call && !mine); bCall.classList.toggle('go', call); bCall.classList.toggle('held', mine); bJump.classList.toggle('off', MODE === 'pass' && !attackOn());
-  padKeys.forEach((b) => { if (b.parentNode.id === 'shots') { b.classList.toggle('held', on.has(b)); b.classList.toggle('now', cueShot); b.classList.toggle('off', dives); } });
+  padKeys.forEach((b) => { if (b.parentNode.id === 'shots') { b.classList.toggle('held', on.has(b)); b.classList.toggle('now', cueShot); b.classList.toggle('off', dives || none); } });
   if (padServe !== serveMode()) { padServe = serveMode(); for (const b of $('shots').children) { const deep = b.classList.contains('deep'), tip = b.classList.contains('tip'), n = padServe ? (deep ? 'float' : 'spin') + (tip ? 'Short' : 'Long') : (deep ? 'deep' : 'short') + (tip ? 'Tip' : 'Hit'); b.innerHTML = ICON[n]; b.setAttribute('aria-label', n.replace(/[A-Z]/, (c) => ' ' + c.toLowerCase()) + (padServe ? ' serve' : '')); } }
   $('over').classList.toggle('on', phase === 'final');
 }
@@ -598,7 +619,7 @@ const blocker = Object.assign(newBody(-3.2, -.5), { facing: Math.PI, jumped: fal
 let phase = 'wait', phaseT = 0;          // wait -> toss (to the setter) -> set -> hit -> dead
 let slow = 1, freeze = 0, shake = 0, streak = 0, best = 0;
 let meter = null, mark = null, dust = [], trail = [], gold = false, netWave = 0, netX = 0;
-const setPhase = (p) => { phase = p; phaseT = 0; if (net) net.dirty = true; };
+const setPhase = (p) => { phase = p; phaseT = 0; if (net) { net.dirty = true; if (p === 'dug') net.pick = net.like = -1; } };
 function puff(x, y, z, n, speed, color) {
   for (let i = 0; i < n; i++) {
     const a = Math.random() * 6.28, s = speed * Math.random();
@@ -683,8 +704,8 @@ function meetTime() {
 /** What the setter will do: where they play the ball, and which set. In the passing drill your pass decides the tempo. */
 function setCall() {
   if (!passMode()) return { place: myCall().place, row: myCall().row, tempo: myCall().tempo, t: phase === 'toss' ? fallTo(SET_FROM) : 0, from: { x: setter.x - .05, y: SET_FROM, z: setter.z - .25 } };
-  const good = dug >= 2, y = good ? SET_FROM : 2.2, t = phase === 'dug' ? fallTo(y) : 0, b = at(t ?? 0); // a perfect pass is taken high and set fast
-  const { place, row, tempo } = runnable(SET.call, dug);                                     // a bad pass turns every call into a high ball
+  const good = dug >= 2, y = good ? coop() && taken() ? SET_HANDS : SET_FROM : 2.2, t = phase === 'dug' ? fallTo(y) : 0, b = at(t ?? 0); // a perfect pass is taken high and set fast
+  const { place, row, tempo } = six() ? CALLS[plan6()] : runnable(SET.call, dug);                                     // a bad pass turns every call into a high ball
   return { place, row, tempo, t, from: { x: b.x, y, z: b.z } };
 }
 /** The set that is coming with the current choices. */
@@ -703,7 +724,7 @@ function setTo(h) {
 }
 const QUICK_LOW = .15;                                   // the fastest sets come a little under your highest point, since there is rarely time for a full run-up
 /** Quick sets are too fast to react to, so their spot and jump cue already show during the toss, or while your pass is in the air. */
-const preview = () => (phase === 'toss' && myCall().row === 'front' && myCall().place in QUICK) || (phase === 'dug' && attackOn() && !called && !leapt());
+const preview = () => (phase === 'toss' && myCall().row === 'front' && myCall().place in QUICK) || (phase === 'dug' && attackOn() && !called && !leapt() && (!six() || (hitter6(plan6()) === me && T6.us.set !== me)));
 /** When to press Space for a full run-up jump. */
 function jumpCue() {
   if (lowToss()) return null;
@@ -758,11 +779,11 @@ function stepServe(dt) {
       setPhase('set'); setArm(me, 'set'); trail = []; gold = false; meter = null; tone(260 + toss.peak * 25, 200 + toss.peak * 45, .1, .12);
     }
   } else { movePlayer(dt, mx, mz); moveBall(dt); }
-  if (three()) { // everyone else gets into place
+  if (six()) { team6(T6.us, dt); team6(T6.them, dt); } else if (three()) { // everyone else gets into place
     runTo(setter, HOME.x, HOME.z, FEEL.setterRun, dt); setArm(setter, 'idle'); moveMate(dt);
     for (const p of [server, hitter, feeder, setter]) fall(p, dt);
   }
-  movePassers(dt);
+  if (!six()) movePassers(dt);
   pressed.clear(); released.clear();
 }
 
@@ -777,8 +798,9 @@ function resetPlay() {
   for (const p of [server, hitter, feeder, mate, setter]) Object.assign(p, { diveT: 0, spike: false });
   me.block = false; me.lean = 0; covering = false; setArm(setter, 'idle');
   Object.assign(mate, { x: -mySide() * 2.2, y: 0, z: 6.4, vx: 0, vz: 0, air: false }); called = false; strike = null; crossings = longest = 0;
+  if (coop()) net.at.forEach((p, s) => { if (s !== net.cpu) Object.assign(p, { x: [-2.2, 2.2, 0][s], z: s === 2 ? 3.4 : 6.4 }); });
   ball.wide = 0; tape = []; clip = null; after = -1; score = { us: 0, them: 0 }; live = false; call = ''; refReset();
-  served = null; serves = []; toss.hold = null; toss.back = false; ourServe = false; if (three() && !net) weServe(); else if (net) firstServe(); // you serve first
+  served = null; serves = []; toss.hold = null; toss.back = false; ourServe = false; if (!net) WIN = 5; if (six()) return sixStart(); if (!net) for (const [p, l] of LIFE6) p.life = l; if (three() && !net) weServe(); else if (net) firstServe(); // you serve first
   if (serveMode()) Object.assign(me, { x: 0, z: FEEL.serveStart });
 }
 const leap = (p, height) => { if (p.pup) return; p.air = true; p.vy = Math.sqrt(2 * height * G); p.squash = -.1; };
@@ -789,7 +811,7 @@ function fall(p, dt) {
 }
 
 function step(dt) {
-  phaseT += dt; stepParty(dt);
+  phaseT += dt; stepParty(dt); if (six()) return stepSix(dt);
   if (serveMode()) return stepServe(dt);
   if (passMode()) {
     const z0 = ball.z; stepPass(dt);
@@ -903,22 +925,26 @@ function moveBlocker(dt) {
 
 /** Bounce the ball off the blocker's hands. Purely geometric: the middle sends it back, the edges send it wide. */
 function touchBlock(x0, y0, z0) {
-  const b = blocker, plane = -.15;
-  if (!foeAI() || !blockerOn() || phase !== 'hit' || ball.blocked || !b.air || z0 <= plane || ball.z > plane) return;
-  const k = (z0 - plane) / (z0 - ball.z), x = lerp(x0, ball.x, k), y = lerp(y0, ball.y, k);
-  const top = b.y + FEEL.blockerHeight * 1.3, dx = x - b.x, wide = FEEL.blockWidth + R;
-  if (Math.abs(dx) > wide || y > top + R || y < top - .9) return;
+  if (six()) return block6(x0, y0, z0);
+  if (!foeAI() || !blockerOn() || phase !== 'hit' || !blocker.air) return;
+  offBlock(blocker, blocker.y + FEEL.blockerHeight * 1.3, x0, y0, z0);
+}
+function offBlock(b, top, x0, y0, z0) {
+  const plane = -.15; if (ball.blocked || z0 <= plane || ball.z > plane) return false;
+  const k = (z0 - plane) / (z0 - ball.z), x = lerp(x0, ball.x, k), y = lerp(y0, ball.y, k), dx = x - b.x, wide = FEEL.blockWidth + R;
+  if (Math.abs(dx) > wide || y > top + R || y < top - .9) return false;
   const speed = Math.hypot(ball.vx, ball.vy, ball.vz);
   Object.assign(ball, { x, y, z: plane, blocked: true, shot: null, g: G }); touched('them', 'block');
   if (y > top - .05) { ball.vz *= .45; ball.vx *= .6; ball.vy = 3.5; }            // fingertips: pops up and carries on
   else {
-    const a = dx / wide * 1.05, nx = Math.sin(a), nz = Math.cos(a), into = ball.vx * nx + ball.vz * nz; // hands curve away at the edges
+    const a = dx / wide * (six() ? .6 : 1.05), nx = Math.sin(a), nz = Math.cos(a), into = ball.vx * nx + ball.vz * nz; // hands curve away at the edges
     ball.vx = (ball.vx - 1.5 * into * nx) * .6; ball.vz = (ball.vz - 1.5 * into * nz) * .6;
     ball.vy = ball.vy * .3 - 2 * nz;                                             // and press the ball down in the middle
   }
   smack(clamp(speed / 30, .2, 1)); tone(170, 60, .2, .35);
   puff(x, y, plane, 18, 4, '#fff'); shake = Math.max(shake, clamp(speed / 30, .1, 1));
   if (false) freeze = Math.max(freeze, .05);
+  return true;
 }
 
 function swing() {
@@ -927,7 +953,7 @@ function swing() {
   if (charging()) setArm(me, tipping() ? 'tip' : HIT[me.key].deep ? 'cock' : 'bounce');
   else if (me.arm !== 'swing' && me.arm !== 'poke') setArm(me, me.air ? 'jump' : 'idle');
   const tooLong = charging() && near && ball.vy < 0 && off < -FEEL.reach * .85; // held too long still swings, badly
-  if (!(me.key && released.has(me.key)) && !tooLong) return;
+  if ((!(me.key && released.has(me.key)) && !tooLong) || noHit()) return;
   const tip = tipping(), { deep } = HIT[me.key]; // Shift is read now, so a wind-up can turn into a tip
   setArm(me, tip ? 'poke' : 'swing');
   if (!near || Math.abs(off) > FEEL.reach) {
@@ -1126,8 +1152,8 @@ function loose() {
 }
 /** A set that nobody hit: whoever stands under it passes it over, like a serve, no button needed. Your setter can't, they just touched it. */
 function saveSet() {
-  if ((phase !== 'set' && !(phase === 'assist' && strike && strike.human)) || serveMode()) return;
-  for (const p of three() && mateGoes && !coop() ? [me, mate] : [me]) {
+  if ((phase !== 'set' && !(phase === 'assist' && strike && (strike.human || six()))) || serveMode()) return;
+  for (const p of six() ? US6.filter((q) => q !== T6.us.set && !q.diveT) : three() && mateGoes && !coop() ? [me, mate] : [me]) {
     const hit = !p.air && touching(ball, arms(p), p); if (hit) return bumpOver(p, hit.d);
   }
 }
@@ -1149,13 +1175,14 @@ function passSpot() {
 const rate = (n) => { passes.push(n); streak = n === 3 ? streak + 1 : 0; best = Math.max(best, streak); };
 // After a point in 3v3 the winners stop and celebrate where they are, or run together for a huddle. It fits in the moment before the next point, so nobody waits for it.
 let party = null;                                        // { team, spots }: the winners, and where each one stands in the huddle, if it is one
-const crew = (team) => team === 'us' ? [me, mate, setter] : [server, feeder, swapped ? blocker : hitter];
+const crew = (team) => six() ? T6[team].bodies : team === 'us' ? [me, mate, setter] : [server, feeder, swapped ? blocker : hitter];
 const PARTY = 1.5, huddles = () => matchOver() || ((score.us + score.them) * 37 + 11) % 10 < 3; // about every third point, and always the last one. Both devices work it out the same way
 function stepParty(dt) {
   if (!three() || live || !call || (phase !== 'dead' && phase !== 'over') || phaseT >= PARTY) { party = me.hug = null; return; }
   if (!party) {
-    const team = crew(callFor), x = team.reduce((n, p) => n + p.x, 0) / 3, z0 = team.reduce((n, p) => n + p.z, 0) / 3, z = Math.sign(z0) * clamp(Math.abs(z0), 1.6, 7.5); party = { team, spots: null };
-    if (huddles()) { // one at the far side and two at the near corners, so you can see their hands come together. Whoever is closest takes each spot
+    const team = crew(callFor), x = team.reduce((n, p) => n + p.x, 0) / team.length, z0 = team.reduce((n, p) => n + p.z, 0) / team.length, z = Math.sign(z0) * clamp(Math.abs(z0), 1.6, 7.5); party = { team, spots: null };
+    if (six() && huddles()) { party.spots = new Map(); [...team].sort((a, b) => Math.atan2(a.z - z0, a.x - x) - Math.atan2(b.z - z0, b.x - x)).forEach((p, i) => { const a = -Math.PI + (i + .5) * Math.PI / 3; party.spots.set(p, [x + Math.cos(a) * .85, z + Math.sin(a) * .85]); }); }
+    else if (huddles()) { // one at the far side and two at the near corners, so you can see their hands come together. Whoever is closest takes each spot
       const spots = [-1.571, .524, 2.618].map((a) => [x + Math.cos(a) * .54, z + Math.sin(a) * .54]); let least = 99;
       for (const o of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) { const d = Math.max(...team.map((p, i) => Math.hypot(spots[o[i]][0] - p.x, spots[o[i]][1] - p.z))); if (d < least) { least = d; party.spots = new Map(team.map((p, i) => [p, spots[o[i]]])); } }
     }
@@ -1188,13 +1215,13 @@ function swapHitter(toBlocker) {
 function endRally() { if (coop() && !net.host) return; swapHitter(false); setArm(hitter, 'idle'); setPhase('ready'); shot = null; mark = null; digUp = false; ball.blocked = false; ball.wide = 0; if (three() && matchOver()) setPhase('final'); else if (three() && callFor === 'us') weServe(); else if (net) net.weHad = false; }
 /** Whoever wins the point serves next. */
 function weServe() {
-  if (coop() && net.host) { if (!net.weHad) net.turn = 1 - net.turn; net.weHad = true; if (net.turn) return setPhase('mserve'); } // co-op: you take turns, one serves until your side loses the serve
+  if (coop() && net.host) { if (!net.weHad) do net.turn = (net.turn + 1) % 3; while (net.turn === net.cpu); net.weHad = true; if (net.turn) return setPhase('mserve'); } // co-op: you take turns, one serves until your side loses the serve
   if (net) net.clock = SERVE_TIME; ourServe = true; me.hit = false; me.key = null; meter = null; toss.hold = null; toss.back = false; setPhase('wait'); }
 // ---------- your block (3v3) ----------
 // Walk up to the net while they attack and Space is a block. Line up with the hitter, jump when they jump, reach with A / D in the air.
 let covering = false;                                    // you are up at the net, so your setter drops back to defend
 const theirAttack = () => three() && (phase === 'theirs' || ((phase === 'feed' || phase === 'in') && !!shot && !shot.serve));
-const canBlock = () => theirAttack() && !me.diveT && !me.air && me.z < FEEL.blockZone;
+const canBlock = () => theirAttack() && !me.diveT && !me.air && me.z < FEEL.blockZone && (!six() || front6(me));
 function readyBlock(dt) {
   me.jumpBuf = pressed.has('Space') ? FEEL.jumpBuffer : me.jumpBuf - dt;
   me.facing -= me.facing * Math.min(1, dt * 14); if (!passArms()) setArm(me, 'ready');
@@ -1235,7 +1262,7 @@ function setterBlock(dt) {
   return true;
 }
 /** Their hit meets a block: yours or your setter's. */
-const touchMyBlock = (x0, y0, z0) => touchBlockOf(me, x0, y0, z0) || (crewAI() && touchBlockOf(setter, x0, y0, z0));
+const touchMyBlock = (x0, y0, z0) => six() ? block6(x0, y0, z0) : touchBlockOf(me, x0, y0, z0) || (crewAI() && touchBlockOf(setter, x0, y0, z0));
 /** Their hit meets these hands: the middle sends it back down, the edges deflect it, the fingertips only slow it. */
 function touchBlockOf(p, x0, y0, z0) {
   const plane = -.1;
@@ -1247,7 +1274,7 @@ function touchBlockOf(p, x0, y0, z0) {
   Object.assign(ball, { x, y, shot: null, g: G }); touched('us', 'block');
   if (y > top - .05) { ball.vz *= .4; ball.vx *= .6; ball.vy = 3.5; }
   else {
-    const a = dx / wide * 1.05, nx = Math.sin(a), nz = -Math.cos(a), into = ball.vx * nx + ball.vz * nz;
+    const a = dx / wide * (six() && p !== me ? .6 : 1.05), nx = Math.sin(a), nz = -Math.cos(a), into = ball.vx * nx + ball.vz * nz;
     ball.vx = (ball.vx - 1.5 * into * nx) * .6; ball.vz = (ball.vz - 1.5 * into * nz) * .6; ball.vy = ball.vy * .3 + 2 * nz;
   }
   const back = ball.vz < 0;
@@ -1283,6 +1310,7 @@ function stepAttack(dt) {
 }
 
 function stepPass(dt) {
+  if (coop() && phase === 'in') for (const k of ['KeyQ', 'KeyE']) if (pressed.has(k)) net.early = [k, performance.now()]; // pressed just before the pass: it counts once the ball is up
   if (phase === 'set' || phase === 'assist' || phase === 'hit' || phase === 'dead') return stepAttack(dt);
   const attack = attackOn();
   const left = shot && phase === 'feed' ? shot.wait - phaseT : 9;
@@ -1440,8 +1468,9 @@ function flyPass(dt) {
   else if (touchMyBlock(x0, y0, z0)) return;
   else {
     const hit = !me.air && touching(ball, arms()); if (hit) return dig(hit.d, hit.dx, hit.dz);
-    for (const p of coop() ? net.host && covering ? [setter] : [] : mateGoes ? covering ? [mate, setter] : [mate] : []) {
+    for (const p of six() ? mateGoes ? US6.filter((q) => q !== me) : [] : coop() ? crewAI() && covering ? [setter] : [] : mateGoes ? covering ? [mate, setter] : [mate] : []) {
       const help = !p.air && touching(ball, arms(p), p); if (!help) continue;
+      if (six()) return help.d > (p.diveT ? .3 : .65) && Math.hypot(ball.vx, ball.vy, ball.vz) > 14 && lastTouch.what === 'hit' ? shank(p, help) : dig(help.d, help.dx, help.dz, p);
       if (coop()) return dig(help.d, help.dx, help.dz, setter);                // co-op: the setter passed, so one of you two has to set
       if (p === setter) { const was = { ...setter }; Object.assign(setter, mate); Object.assign(mate, was); } // your setter passed it, so the other one sets
       return dig(help.d, help.dx, help.dz, mate);
@@ -1606,8 +1635,8 @@ const mateHit = () => hitHeight(), mateJump = () => jumpHeight();           // y
 const SURPRISE = .17;                                    // seconds they need on top when you hit the second ball
 let called = false, walked = false, tried = false, surprise = false;     // you called this ball, you went up for it, your last hit was a second ball
 let strike = null;                                       // the attack off your set: who (p), how good a set (q), where (x), how far their blocker misreads it, and from takeoff on what they do with it
-const secondUp = () => three() && phase === 'dug' && passer !== me, hittable = () => phase === 'set' || secondUp();
-const callable = () => secondUp() && !called && !(coop() && net.peer.c === 1) && (me.air ? !me.hit && !charging() : !setter.air && fallTo(SET_HANDS) > .2); // in the air too: a jump set, and then it is yours even if the setter is up
+const secondUp = () => three() && phase === 'dug' && passer !== me, hittable = () => (phase === 'set' || secondUp()) && !noHit();
+const callable = () => secondUp() && !called && !taken() && (me.air ? !me.hit && !charging() : (six() ? T6.us.set === me || !T6.us.set || !T6.us.set.air : !crewAI() || !setter.air) && fallTo(SET_HANDS) > .2); // in the air too: a jump set, and then it is yours even if the setter is up
 /** You are up and your hand will get to the ball: where. Otherwise null. leapt: the same, for a second ball. */
 const leapt = () => secondUp() ? upFor() : null;
 function upFor() {
@@ -1638,9 +1667,14 @@ function tooFar() {
 }
 /** The second ball, once you call it or go up for it. Returns false as long as it is simply your setter's. */
 function stepSecond(dt) {
-  const asked = pressed.has('KeyE'), t0 = secondUp() ? fallTo(SET_HANDS) : null, away = t0 === null ? 99 : Math.hypot(at(t0).x - me.x, at(t0).z + .2 - me.z);
+  if (coop() && net.early && callable()) { if (performance.now() - net.early[1] < 500) pressed.add(net.early[0]); net.early = null; }
+  const q = coop() && pressed.has('KeyQ'), asked = q || pressed.has('KeyE'), t0 = secondUp() ? fallTo(SET_HANDS) : null, away = t0 === null ? 99 : Math.hypot(at(t0).x - me.x, at(t0).z + .2 - me.z);
   // Stand under the ball and it is yours to set, no button needed. Running through on your way to attack doesn't count.
   const under = !me.air && !me.diveT && !me.block && away < .8 && t0 < 1.2 && Math.hypot(me.vx, me.vz) < 4;
+  if (coop()) {
+    if (called && rival()) { called = tried = false; net.pick = -1; }          // you both went for it at the same moment: only one of you keeps it
+    if (asked && secondUp() && (called || callable())) net.pick = friends()[q ? 0 : 1]; // whose colour you pressed
+  }
   if (callable() && (asked || under)) { called = true; walked = !asked; dug = Math.min(dug, 2); tone(520, 780, .1, .12, 'triangle'); }
   else if (called && asked) walked = false;
   else if (called && walked && !me.air && away > 1.5) called = false;            // you walked off again: back to your setter
@@ -1692,16 +1726,18 @@ function setSecond() {
   }
   const hands = me.air || ball.y > 1.6;
   const q = (1 - clamp((d + Math.hypot(me.vx, me.vz) * .05 - FEEL.perfectRange) / FEEL.passReach, 0, 1)) * (hands ? 1 : .7), miss = lerp(1.2, .15, q);
-  const mx = axisX(), way = Math.abs(mx) > .35 && Math.abs(mx) > Math.abs(axisZ()) * .75 ? Math.sign(mx) : 0;
+  if (six()) return set6(me, hands, q, miss);
+  if (coop() && goal() !== net.cpu) return setFriend(goal(), hands, q, miss);
+  const mx = coop() ? callAt(net.cpu) === '7' ? 1 : -1 : axisX(), way = Math.abs(mx) > .35 && (coop() || Math.abs(mx) > Math.abs(axisZ()) * .75) ? Math.sign(mx) : 0;
   const go = way || weighted([{ v: -1, w: 2 }, { v: 1, w: 2 }, { v: 0, w: 1 }]).v;   // no direction held: outside or middle, mixed up the way the other side does it
   let x = go * 3.25; if (Math.abs(x - ball.x) < 1.1) x = ball.x - (Math.sign(ball.x) || 1) * 1.1; // never straight up onto your own head
   const to = { x: clamp(x + rnd(miss), -4.3, 4.3), y: mateHit(), z: Math.max(.7, 1.1 + rnd(miss)) };
   // Whoever is better placed goes, and the set is at least high enough for them to get there
-  const far = (p) => Math.hypot(to.x - p.x, to.z + 1 - p.z) + (p.diveT ? 9 : 0), p = coop() ? passer !== setter && (mate.diveT || Math.random() < .35) ? setter : mate : far(setter) < far(mate) ? setter : mate, need = far(p) / FEEL.mateRun + .6;
+  const far = (p) => Math.hypot(to.x - p.x, to.z + 1 - p.z) + (p.diveT ? 9 : 0), p = coop() ? setter : far(setter) < far(mate) ? setter : mate, need = far(p) / FEEL.mateRun + .6;
   let peak = go ? 5.2 : hands ? 3.9 : 4.6; while (peak < 6.5 && Math.sqrt(2 * (peak - ball.y) / G) + Math.sqrt(2 * (peak - mateHit()) / G) < need) peak += .1;
   if (hands) { setArm(me, 'set'); me.armT = 0; me.squash = -.06; } else reachFor(me);
   Object.assign(ball, lob(ball, to, peak), { g: G, shot: null, quick: false }); touched('us', 'set');
-  strike = { p, human: coop() && p === mate, q, x: to.x, to: null, run: false, fool: rnd(way ? .5 : 1.3) * lerp(.4, 1, q) }; trail = []; gold = false; setPhase('assist');
+  strike = { p, human: false, q, x: to.x, to: null, run: false, fool: rnd(way ? .5 : 1.3) * lerp(.4, 1, q) }; trail = []; gold = false; setPhase('assist');
   if (q > .9) { pulse = { x: me.x, z: me.z, t: 0 }; tone(784, 1046, .12, .12, 'triangle'); } else tone(420, 300, .12, .14, 'triangle');
   puff(ball.x, ball.y, ball.z, q > .9 ? 16 : 6, 2, q > .9 ? '#ffd23d' : '#fff');
   return true;
@@ -1718,7 +1754,7 @@ function aimStrike(b) {
 }
 /** Your set is up: a run-up timed to the ball, a jump, and the hit. If they can't get to it, whoever is near bumps it over. */
 function stepStrike(dt) {
-  if (strike.human) { strike.to = mate.air ? { x: clamp(mate.x + Math.tan(mate.facing * FEEL.aimTurn) * 7, -4.2, 4.2), y: R, z: -7 } : null; return; } // your friend hits it themselves
+  if (strike.human) { const { p } = strike; strike.to = p.air ? { x: clamp(p.x + Math.tan(p.facing * FEEL.aimTurn) * 7, -4.2, 4.2), y: R, z: -7 } : null; return; } // your friend hits it themselves
   if (strike.p.pup) return;
   const { p, q } = strike, t = fallTo(mateHit()), b = at(t ?? 0), rise = Math.sqrt(2 * mateJump() / G);
   if (p.diveT) runTo(p, p.x, p.z, 1, dt);                                      // still getting up
@@ -1799,7 +1835,7 @@ function coverBlock(dt) {
 }
 /** Who defends on their side right now, each with the spot they wait at. */
 function defenders() {
-  if (!three()) return passers.map((p, i) => [p, base[i]]);
+  if (!three()) return passers.map((p, i) => [p, base[i]]); if (six()) return THEM6.filter((p) => !front6(p)).map((p) => [p, spot6(T6.them, p)]);
   const team = [], serving = shot && shot.serve && (phase === 'ready' || phase === 'feed');
   const attacking = shot && !shot.serve && (phase === 'theirs' || phase === 'feed') && (shot.who === server || (shot.decoy && shot.decoy.p === server)); // running in to attack, or as a decoy
   if (!serving && !attacking) team.push([server, base[0]]);
@@ -1905,15 +1941,15 @@ function movePassers(dt) {
 }
 
 /** The ball leaves your arms for the setter, off by x and z. */
-let passer = me;                                                               // who took the first touch
+const setter0 = setter; let passer = me;                                                               // who took the first touch
 function sendPass(x, z, peak, perfect, p = me) {
   passer = p; ball.blocked = called = tried = surprise = false; touched('us', 'pass');
   ball.y = Math.max(ball.y, .3);
   me.hit = false; me.key = null; me.jumpBuf = 0; meter = null; wobble = [rnd(perfect ? 1 : 1.8), rnd(perfect ? 1 : 1.8)];
-  if (attackOn()) swapHitter(true);
+  if (attackOn() && !six()) swapHitter(true);
   if (z < -.2) { x += (x < 0 ? -1 : 1) * (-.2 - z) * .6; z = -.2; }              // never straight over the net: it drifts along it instead
   Object.assign(ball, lob(ball, { x: HOME.x - .05 + x, y: 2.2, z: HOME.z - .25 + z }, peak), { g: G });
-  const run = Math.hypot(HOME.x + x - setter.x, HOME.z + z - setter.z) - .7, late = run > setterPace() * (fallTo(2.2) - (three() ? .15 : .25) - (setter.air ? .3 : 0)); // the setter won't be there in time
+  const setter = six() ? T6.us.bodies.find((q) => q.six.role === 'S') : setter0, run = Math.hypot(HOME.x + x - setter.x, HOME.z + z - setter.z) - .7, late = run > setterPace() * (fallTo(2.2) - (three() ? .15 : .25) - (setter.air ? .3 : 0)); // the setter won't be there in time
   dug = perfect ? 3 : Math.hypot(x, z) > FEEL.badPass || late || setter.diveT ? 1 : 2;
   if (perfect) { if (p === me) rate(3); pulse = { x: p.x, z: p.z, t: 0 }; }
   gold = perfect; trail = []; setPhase('dug');
@@ -1935,7 +1971,7 @@ function dig(d, dx, dz, p = me) {
   const miss = perfect ? 0 : diving ? 1.6 + e * 4 : Math.min(3.2, .5 + e * 5.4), k = miss / (d || 1);
   if (!diving) reachFor(p);
   tone(170, 70, .14, .5);
-  sendPass(dx * k + rnd(miss * .3), dz * k + rnd(miss * .3), (perfect ? 4.7 : 4.2 + Math.random()) + (p === me ? 0 : .9), perfect, p); // theirs goes higher, so you can get to the second ball
+  sendPass(dx * k + rnd(miss * .3), dz * k + rnd(miss * .3), (perfect ? 4.7 : 4.2 + Math.random()) + (p !== me ? .9 : coop() && net.cpu < 0 ? .6 : 0), perfect, p); // theirs goes higher, so you can get to the second ball
   if (perfect) { const n = 2 ** (clamp(streak - 1, 0, 7) / 12); tone(523 * n, 784 * n, .2, .13, 'triangle'); } // climbs with your streak
 }
 
@@ -2018,6 +2054,7 @@ function dueJump(p) {
   let t = null;
   if (p.air) return 9;
   if (p === me) { if (phase === 'set' && !me.hit && (t = jumpCue()) !== null && t < .3) { const s = meetSpot(); if (!s || Math.hypot(s.x - me.x, s.z - me.z) > 1.3) t = null; } }
+  else if (six()) t = p === (shot && shot.serve && phase === 'feed' && shot.who) ? shot.wait - phaseT - Math.sqrt(2 * shot.jump / G) : ['dug', 'assist', 'set', 'theirs', 'feed'].includes(phase) && !p.went ? p.dueT ?? null : null;
   else if (shot && !shot.serve && three() && (phase === 'feed' || phase === 'theirs') && (p === shot.who || (shot.decoy && p === shot.decoy.p))) t = p.dueT ?? null;
   else if (shot && p === shot.who && phase === 'feed') t = shot.wait - phaseT - Math.sqrt(2 * shot.jump / G);
   else if (phase === 'assist' && strike && p === strike.p) t = (fallTo(mateHit()) ?? 9) - Math.sqrt(2 * mateJump() / G);
@@ -2054,7 +2091,7 @@ function stand(p, a, dt, size, moved, air, ours) {
   MX = a.mx = p === me && SET.hand === 'left' ? -1 : 1;
   if (!(freeze > 0 && (p.arm === 'swing' || p.arm === 'poke'))) p.armT += dt; p.squash *= Math.exp(-dt * 11); // the moment of contact holds through the hit-stop
   if ((p.arm === 'swing' || p.arm === 'poke') && p.armT > (p === me && floating() ? .55 : .3)) setArm(p, 'idle'); // a float's arm stays pointing at the target a moment
-  const served = p === server && phase === 'in' && shot && shot.serve && a.touch < .3; // the game has them on defence already, but the arm is still swinging
+  const served = (six() ? shot && p === shot.who : p === server) && phase === 'in' && shot && shot.serve && a.touch < .3; // the game has them on defence already, but the arm is still swinging
   const arm = served ? 'swing' : p.arm, armT = served ? a.touch : p.armT, hits = arm === 'swing' || arm === 'poke', t = a.t;
   const fl = p === me ? (arm === 'swing' ? floating() : arm !== 'poke' && serveMode() && floatServe()) : served && shot.float; // a float serve: elbow high, hand by the ear, a short punch that stops
   // Arch back to load a hit, snap forward through it
@@ -2078,11 +2115,11 @@ function stand(p, a, dt, size, moved, air, ours) {
   if (a.show < .02 && won) { a.how = won * (three() ? won > 0 ? cheerOf(a.id) : 1 + (a.id * 5 + score.us * 3 + score.them * 7) % 4 : won > 0 ? 2 : 1 + plays % 2 * 2); a.clip = 0; }
   const hug = a.how === 7, still = sp < (hug && phaseT > HUDDLE.low ? 9 : 1.2), on = won && !air && (still || (p === me && toss.back)) && (a.show < .02 || a.how * won > 0) && a.news > .12 + (a.how > 4 ? 0 : a.id % 3 * .09) && !(a.how > 4 && (phase === 'final' || a.clip > SHOW[a.how])) ? 1 : 0;
   if (hug) a.clip = phaseT; else if (on) a.clip += dt;
-  let near = 0, inward = 0; if (hug) { const [q, r, u] = crew(ours ? 'us' : 'them'), x = (q.x + r.x + u.x) / 3 - p.x, z = (q.z + r.z + u.z) / 3 - p.z; near = smooth((1.5 - Math.hypot(x, z)) / .6); inward = wrap(Math.atan2(x, -z) - p.facing); } // how far into the huddle they are, and the way to its middle
+  let near = 0, inward = 0; if (hug) { const g = crew(ours ? 'us' : 'them'), x = g.reduce((n, q) => n + q.x, 0) / g.length - p.x, z = g.reduce((n, q) => n + q.z, 0) / g.length - p.z; near = smooth((1.5 - Math.hypot(x, z)) / .6); inward = wrap(Math.atan2(x, -z) - p.facing); } // how far into the huddle they are, and the way to its middle
   a.show += (on * (three() ? 1 : .8) - a.show) * ease(dt, on ? a.how > 4 ? 14 : 8 : 22); a.mood += (won - a.mood) * ease(dt, 8);
   const show = a.show > .02 ? a.show : 0, how = show ? a.how : 0, beat = how === 3 ? wave(t, 1.1) : Math.abs(wave(t, how === 1 ? .95 : 1.2));
   const archer = air && (arm === 'cock' || arm === 'bounce' || arm === 'jump') ? (fl ? .4 : 1.3) * smooth((a.since - .2) / .25) : 0; // drawing the bow (a float stays almost square to the net): side-on, left shoulder to the net, chest to the right
-  const setting = (p === setter || p === feeder) && arm !== 'pointL' && arm !== 'pointR' && (arm === 'set' || (p === setter && phase === 'dug' && !called && passer !== setter)) ? -1.45 : 0; // a setter faces the left antenna
+  const setting = six() ? arm === 'set' && p !== me && ['dug', 'theirs', 'assist', 'set', 'feed'].includes(phase) && !before6() ? -1.45 : 0 : (p === setter || p === feeder) && arm !== 'pointL' && arm !== 'pointR' && (arm === 'set' || (p === setter && phase === 'dug' && !called && passer !== setter)) ? -1.45 : 0; // a setter faces the left antenna
   a.turn += ((how === 7 ? inward * near * MX : how === 5 ? (p.x > 0 ? -3 : 3) : how && ours && still ? (p.x > 0 ? -1 : 1) * (how > 0 ? 2.5 - a.id % 3 * .2 : .9) * smooth(show * 1.2) : archer || setting) - a.turn) * ease(dt, archer ? 10 : setting ? 9 : on ? how > 4 ? 13 : 7 : 20); // our side turns round after a point, so you can see it
 
   // Waiting: breathe, shift from foot to foot, and bounce on the toes while the ball is in play
@@ -2182,7 +2219,7 @@ function poseArms(p, a, dt, { arm, armT, hits, fl, air, sp, run, fast, thud, lef
   if (hits && armT < .04) a.aside = Math.hypot(bx, bz) < 1.3 && Math.abs(by - 2.5) < .9 ? clamp(side - .14, -.4, .4) : 0; // lean over to a ball beside you
   const grip = arm === 'set' ? smooth((.95 - Math.hypot(bx, by - 2.1 * size, bz)) / .45) : 0, soon = a.soon = arm === 'low' ? platform(p, a, size, cs, sn) : 0; // setting hands close around the ball, and follow it up
   const pump = run * clamp(sp / 4.5, 0, 1) * (1 - show) * (arm === 'idle' ? 1 : arm === 'low' ? clamp((sp - 2.8) / 1.6, 0, .85) : arm === 'ready' ? .5 : 0); // running arms, opposite to the legs
-  const tosses = !air && ((p === me && serveMode() && phase === 'set' && phaseT < .6) || (p === server && phase === 'feed' && arm === 'set')), turned = a.twist + a.hip * .75 - GAIT[0] * .22 * run * (.4 + .6 * fast), tc = Math.cos(turned) * .22, ts = Math.sin(turned) * .22;
+  const tosses = !air && ((p === me && serveMode() && phase === 'set' && phaseT < .6) || (p === (six() ? shot && shot.serve && shot.who : server) && phase === 'feed' && arm === 'set')), turned = a.twist + a.hip * .75 - GAIT[0] * .22 * run * (.4 + .6 * fast), tc = Math.cos(turned) * .22, ts = Math.sin(turned) * .22;
   for (let i = 0; i < 2; i++) {
     const s = i ? 1 : -1, h = p.hands[i]; let [x, y, z] = arm === 'dig' ? [(p.reachTo[0][0] + p.reachTo[1][0]) / 2 * MX + s * .045, p.reachTo[i][1], p.reachTo[i][2] - .08] : POSE[arm][i], rate = hits ? i ? 60 : 16 : arm === 'dig' ? 40 : arm === 'idle' ? 10 + 8 * pump : arm === 'set' || arm === 'block' ? 18 : 15;
     const to = (tx, ty, tz, k) => { x += (tx - x) * k; y += (ty - y) * k; z += (tz - z) * k; };
@@ -2214,7 +2251,7 @@ function poseArms(p, a, dt, { arm, armT, hits, fl, air, sp, run, fast, thud, lef
     if (soon) to(a.ballX + s * .045, .92, a.ballZ, soon);
     if (arm === 'idle' || arm === 'low') { x += s * .12 * thud; y += .12 * thud; z -= .12 * thud; }
     if (arm === 'idle') { x += shift * .02; z += Math.sin(a.t * .9 + i * 2) * .03 * rest; } else if (arm === 'ready' || arm === 'low') y += hop * .03 * wave(a.t - .08, 2.3);
-    if (tosses) { if (p === server) to(...POSE.idle[i], 1); to(s * .2, i ? 1.2 : 2.15, i ? -.3 : -.42, 1 - smooth((phaseT - .25) / .35)); rate = 20; } // one hand tosses, and follows the ball up
+    if (tosses) { if (p !== me) to(...POSE.idle[i], 1); to(s * .2, i ? 1.2 : 2.15, i ? -.3 : -.42, 1 - smooth((phaseT - .25) / .35)); rate = 20; } // one hand tosses, and follows the ball up
     else if (grip) { to(clamp(side / size, -.45, .45) + s * .15, clamp(by / size - .04, 1.55, 2.45), clamp((bz * cs - bx * MX * sn) / size, -.6, .05), grip); rate = lerp(rate, 45, grip); }
     if (arm === 'set' && a.touch < .4 && Math.hypot(ball.x - p.x, ball.z - p.z) < 3) { // the push: both hands follow through the way the ball went, back over the head for a back set
       const v = Math.hypot(ball.vx, ball.vz) || 1, dx = (ball.vx * cs + ball.vz * sn) / v * MX, dz = (ball.vz * cs - ball.vx * sn) / v; // which way it went, flat
@@ -2397,7 +2434,8 @@ function drawMap(spot) {
   if (spot) disc(spot.x, spot.z, 6, '#fff', true);
   if (hittable() && !me.hit && charging()) { const t = target(me.key); disc(t.x, t.z, 6, t.out ? '#ff3c3c' : (serveMode() ? floatServe() : HIT[me.key].deep) ? '#5af5ff' : '#fff046', tipping()); }
   if (mark) disc(mark.x, mark.z, 5, mark.good ? '#fff' : '#ff6a5a', true);
-  if (passMode()) { if (three()) disc(mate.x, mate.z, 4, '#3d8bff'); for (const p of [server, feeder, swapped ? blocker : hitter, ...(attackOn() && passersOn() ? passers : [])]) disc(p.x, p.z, 4, '#ff5a4d'); disc(setter.x, setter.z, 4, '#3d8bff'); disc(me.x, me.z, 5, '#ffc83d'); disc(ball.x, ball.z, 3, '#fff'); return; }
+  if (six()) { for (const p of [...THEM6, ...US6]) if (p !== me) disc(p.x, p.z, 4, shirt6(p)); disc(me.x, me.z, 5, shirt6(me)); disc(ball.x, ball.z, 3, '#fff'); return; }
+  if (passMode()) { if (three()) disc(mate.x, mate.z, 4, shirt(mate)); for (const p of [server, feeder, swapped ? blocker : hitter, ...(attackOn() && passersOn() ? passers : [])]) disc(p.x, p.z, 4, '#ff5a4d'); disc(setter.x, setter.z, 4, shirt(setter)); disc(me.x, me.z, 5, shirt(me)); disc(ball.x, ball.z, 3, '#fff'); return; }
   if (airTurnOn()) { c.strokeStyle = '#ffc83d'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(me.x), Y(me.z)); c.lineTo(X(me.x) + Math.sin(me.facing) * 14, Y(me.z) - Math.cos(me.facing) * 14); c.stroke(); }
   if (passersOn()) for (const p of [...passers, feeder]) disc(p.x, p.z, 4, '#ff5a4d');
   if (blockerOn()) disc(blocker.x, blocker.z, 4, '#ff5a4d');
@@ -2415,7 +2453,7 @@ function watchBall(dt) {
     f.floor = ball.y < R + .3 && f.vy < 0 && ball.vy >= 0; f.since = 0; f.hard = clamp(jolt / 16, .25, 1); f.dir = Math.atan2(b[1] - a[1], b[0] - a[0]); f.gold = gold;
     if (v > 1 && !f.floor) { f.axis = Math.atan2(e[1] - a[1], e[0] - a[0]); f.x = ball.x; f.y = ball.y; f.at = ball.z; }
     f.spin = floating() ? .8 : clamp(v * .9, 0, 19) * (f.floor ? .6 : 1); // a float serve hardly turns
-    if (!f.floor && v > 1) { let who = null, far = 1.5; for (const p of [me, setter, feeder, server, hitter, mate, blocker]) { const d = Math.hypot(p.x - ball.x, p.y + 2 - ball.y, p.z - ball.z); if (d < far) { far = d; who = p; } } if (who) (who === blocker && swapped ? hitter : who).life.touch = 0; }
+    if (!f.floor && v > 1) { let who = null, far = 1.5; for (const p of six() ? [...US6, ...THEM6] : [me, setter, feeder, server, hitter, mate, blocker]) { const d = Math.hypot(p.x - ball.x, p.y + 2 - ball.y, p.z - ball.z); if (d < far) { far = d; who = p; } } if (who) (who === blocker && swapped ? hitter : who).life.touch = 0; }
   }
   if (f.z * ball.z < 0 && v > 13 && ball.y < NET + .7 && netWave < .2) { netWave = .25; netX = ball.x; } // the net shivers when a hard one skims it
   f.vx = ball.vx; f.vy = ball.vy; f.vz = ball.vz; f.z = ball.z; f.turn += f.spin * dt * slow * (freeze <= 0);
@@ -2521,7 +2559,7 @@ function drawCourt(dt, camY, quick) {
   rect(-40, -24, 40, Math.max(13, cam.z - 3), '#2c5a6b');
   for (let z = -9, i = 0; z < 9; z += 1.5, i++) rect(-4.5, z, 4.5, z + 1.5, i % 2 ? '#dc9156' : '#cb7c40'); // 1.5 m bands
   for (const x of [-4.5, 4.5]) line([x, 0, -9], [x, 0, 9], .07, '#fff');
-  for (const z of [-9, -3, 0, 3, 9]) line([-4.5, 0, z], [4.5, 0, z], Math.abs(z) === 9 ? .07 : .05, '#fff');
+  for (const z of [-9, -3, 0, 3, 9]) line([-4.5, 0, z], [4.5, 0, z], Math.abs(z) === 9 ? .07 : .05, '#fff'); drawThree();
 
 }
 
@@ -2560,14 +2598,13 @@ function draw(dt) {
     if (cue !== null && cue > -.1 && (!rally || cue < 1.3)) floorRing(spot.x, spot.z, .5 + Math.max(0, cue) * 1.2, jumpNow ? go : '#ffd23d', 3); // closes when it is time to jump
   }
   if (save) passRing(save);
-  if (guides && secondUp() && !me.air) secondRing();
+  if (guides && secondUp() && !me.air && (!six() || called || T6.us.set === me)) secondRing();
   drawPulse(dt);
   const aiming = guides && !me.hit && hittable() && (me.air || (serveMode() && (cue === null || cue < -.1)));
   if (rally) for (const p of rallyExtras()) floorRing(p.x, p.z, .36 / (1 + p.y * .4), '#00000055', 0, true);
   floorRing(ball.x, ball.z, lerp(SEEN, .26, clamp(ball.y - .3, 0, 1)), '#000000a0', 0, true);
-  floorRing(me.x, me.z, .36 / (1 + me.y * .4), '#00000055', 0, true); if (guides) floorRing(me.x, me.z, .48, '#ffc83d', 2);
-  if (three()) floorRing(mate.x, mate.z, .36 / (1 + mate.y * .4), '#00000055', 0, true);
-  if (coop()) floorRing(mate.x, mate.z, .48, '#9fd4ff', 2);                      // your friend's mark, to tell them from the setter
+  floorRing(me.x, me.z, .36 / (1 + me.y * .4), '#00000055', 0, true); if (guides) floorRing(me.x, me.z, .48, shirt(me), 2);
+  if (three()) for (const p of six() ? US6.filter((q) => q !== me && q !== setter) : [mate]) floorRing(p.x, p.z, .36 / (1 + p.y * .4), '#00000055', 0, true);
   if (passersOn()) for (const p of [...passers, feeder]) floorRing(p.x, p.z, .36, '#00000055', 0, true);
   if (blockerOn()) floorRing(blocker.x, blocker.z, .36 / (1 + blocker.y * .4), '#00000055', 0, true);
   if (!serveDrill()) floorRing(setter.x, setter.z, .36 / (1 + setter.y * .4), '#00000055', 0, true); if (!rally && !serveDrill()) floorRing(tosser.x, tosser.z, .36, '#00000055', 0, true);
@@ -2580,15 +2617,15 @@ function draw(dt) {
 
   const theirs = []; // everyone on the far side, furthest first
   if (blockerOn()) theirs.push([blocker.z, () => body(blocker, dt * slow, '#ff5a4d', '#4a1620', FEEL.blockerHeight)]);
-  if (rally) for (const p of rallyExtras()) theirs.push([p.z, () => body(p, dt * slow, '#ff5a4d', '#4a1620', 1.9)]);
+  if (rally) for (const p of rallyExtras()) theirs.push([p.z, () => body(p, dt * slow, six() ? shirt6(p) : '#ff5a4d', '#4a1620', 1.9)]);
   if (passersOn()) for (const p of rally ? passers : [...passers, feeder]) theirs.push([p.z, () => body(p, dt * slow, '#ff5a4d', '#4a1620', 1.9)]);
   if (ball.z < 0) theirs.push([ball.z, () => drawBall(dt)]);
   const actors = [[rally ? -99 : tosser.z, () => { // fades once the ball is away, so they never block your view
     if (rally || serveDrill()) return;
     c.globalAlpha = phase === 'wait' ? 1 : phase === 'toss' ? clamp(1.3 - phaseT, .25, 1) : .25;
     body(tosser, dt, '#3d8bff', '#1b2c55', 1.85); c.globalAlpha = 1;
-  }], [setter.z, () => serveDrill() || body(setter, dt, '#3d8bff', '#1b2c55', 1.85)], [me.z, () => body(me, dt * slow, '#ffc83d', '#1b2c55', FEEL.height)]];
-  if (three()) actors.push([mate.z, () => body(mate, dt * slow, '#3d8bff', '#1b2c55', 1.9)]);
+  }], [setter.z, () => serveDrill() || body(setter, dt, shirt(setter), '#1b2c55', 1.85)], [me.z, () => body(me, dt * slow, shirt(me), '#1b2c55', FEEL.height)]];
+  if (three()) for (const p of six() ? US6.filter((q) => q !== me && q !== setter) : [mate]) actors.push([p.z, () => body(p, dt * slow, shirt(p), '#1b2c55', 1.9)]);
   if (ball.z >= 0) actors.push([ball.z, () => drawBall(dt)]);
   if (replay) for (const list of [theirs, actors]) for (let i = list.length - 1; i >= 0; i--) if ((list[i][0] < 0) !== (list === theirs)) (list === theirs ? actors : theirs).push(...list.splice(i, 1)); // turned round, everyone goes on the side of the net they are really on
   theirs.sort((a, b) => a[0] - b[0]).forEach((a) => a[1]());
@@ -2651,7 +2688,7 @@ function drawDust(dt) {
 }
 
 /** Server, their setter, and their hitter unless that one is blocking. */
-const rallyExtras = () => swapped ? [server, feeder] : [server, feeder, hitter];
+const rallyExtras = () => six() ? THEM6 : swapped ? [server, feeder] : [server, feeder, hitter];
 function drawPulse(dt) { // the ring that celebrates a perfect pass
   if (pulse && (pulse.t += dt) < .5) { c.globalAlpha = 1 - pulse.t * 2; floorRing(pulse.x, pulse.z, .4 + pulse.t * 4, '#ffd23d', 6); c.globalAlpha = 1; }
 }
@@ -2667,7 +2704,8 @@ function drawPass(dt) {
   const guides = SET.guides === 'on', spot = guides ? passSpot() : null, a = arms();
   if (guides) {
     const [x0, x1] = three() ? [[-4.5, .2], [-.2, 4.5]][(mySide() + 1) / 2] : [[-4.5, .5], [-.5, 4.5]][(mySide() + 1) / 2];
-    rect(x0, 3, x1, 9, '#ffffff12');
+    if (!coop() && !six()) rect(x0, 3, x1, 9, '#ffffff12');
+    if (six() && before6()) { const [x, z] = wait6(T6.us, me); floorRing(x, z, .5, '#ffffff40', 3); } // your place in the rotation
     floorRing(a.x, a.z, a.reach, '#ffffff50', 2);
     if (!me.diveT) { floorRing(a.x, a.z, FEEL.perfectRange, '#ffc83d30', 0, true); floorRing(a.x, a.z, FEEL.perfectRange, '#ffc83d', 3); }
   }
@@ -2675,9 +2713,8 @@ function drawPass(dt) {
   drawMark();
   drawPulse(dt);
   const front = swapped ? blocker : hitter;                                    // the same person, see swapHitter
-  const people = [...(three() ? [[mate, '#3d8bff', '#1b2c55']] : []), ...(attackOn() && passersOn() ? passers.map((p) => [p, '#ff5a4d', '#4a1620']) : []), [server, '#ff5a4d', '#4a1620'], [front, '#ff5a4d', '#4a1620'], [feeder, '#ff5a4d', '#4a1620'], [setter, '#3d8bff', '#1b2c55'], [me, '#ffc83d', '#1b2c55']];
+  const people = six() ? [...THEM6, ...US6.filter((p) => p !== me), me].map((p) => [p, shirt6(p), p.six.team === 'us' ? '#1b2c55' : '#4a1620']) : [...(three() ? [[mate, shirt(mate), '#1b2c55']] : []), ...(attackOn() && passersOn() ? passers.map((p) => [p, '#ff5a4d', '#4a1620']) : []), [server, '#ff5a4d', '#4a1620'], [front, '#ff5a4d', '#4a1620'], [feeder, '#ff5a4d', '#4a1620'], [setter, shirt(setter), '#1b2c55'], [me, shirt(me), '#1b2c55']];
   for (const [p] of people) floorRing(p.x, p.z, .36 / (1 + p.y * .4), '#00000055', 0, true);
-  if (coop()) floorRing(mate.x, mate.z, .48, '#9fd4ff', 2);
   if (me.diveT) for (const f of [-.5, .5]) floorRing(me.x + Math.sin(me.facing) * f, me.z - Math.cos(me.facing) * f, .28, '#00000040', 0, true);
   floorRing(ball.x, ball.z, lerp(SEEN, .26, clamp(ball.y - .3, 0, 1)), '#000000a0', 0, true);
   if (guides && ball.y > .5) line([ball.x, 0, ball.z], [ball.x, ball.y, ball.z], .03, '#ffffff70');
@@ -2695,8 +2732,8 @@ function drawPass(dt) {
 // ---------- replay (3v3) ----------
 // Every drawn frame of a rally is kept. After the point, R or the replay button plays the end of it again, seen from their side of the net:
 // the same frames turned round, so the camera that always sits behind you now sits behind them. Nothing is simulated while it plays.
-const KEEP = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'air', 'arm', 'armT', 'facing', 'diveT', 'squash', 'block', 'lean', 'spike', 'hit', 'life'];
-const cast = () => [me, setter, mate, server, hitter, feeder, blocker, ...passers];
+const KEEP = ['six', 'x', 'y', 'z', 'vx', 'vy', 'vz', 'air', 'arm', 'armT', 'facing', 'diveT', 'squash', 'block', 'lean', 'spike', 'hit', 'life'];
+const cast = () => [me, setter, mate, server, hitter, feeder, blocker, ...passers, ...(six() ? [...US6.slice(3), ...THEM6.slice(4)] : [])];
 let tape = [], clip = null, replay = null, after = -1;   // the frames of this rally, the last finished one, what is playing, frames still to film after the call
 function keepFrame(dt) {
   return { dt, touch: lastTouch, phase, phaseT, freeze, swapped, called, live, call, ourServe, mark: mark && { ...mark }, ball: { ...ball }, trail: trail.map((t) => [...t]),
@@ -2756,48 +2793,74 @@ function drawSpeed(dt) {
 }
 
 // ---------- playing with a friend ----------
-// Each device moves its own player, so your own moves never lag. Everything else is shared: versus, each side is played by its own device; co-op, the host plays the setter
-// and the opponents. Whoever touches the ball sends where it goes ("b"), and from there both devices fly the same ball. Where the bodies are is sent every frame ("s").
+// Each device moves its own player, so your own moves never lag. Everything else is shared: versus, each side is played by its own device; co-op, the host plays the opponents,
+// and the computer on your side if there are only two of you. In co-op everyone has a seat: 0 is the host, 1 and 2 the friends. net.at says which body sits where on this
+// device, net.cpu which seat the computer has (-1: none). Friends only talk to the host, who passes everything on. Whoever touches the ball sends where it goes ("b"), and from there both devices fly the same ball. Where the bodies are is sent 30 times a second ("s").
 const weServing = () => ourServe || phase === 'mserve' || phase === 'mtoss'; // mserve, mtoss: your friend is about to serve for your side, and has tossed
 const r3 = (v) => Math.round(v * 1000) / 1000, flip = (t) => t === 'us' ? 'them' : 'us';
-const packBody = (p) => [p.life.id, r3(p.x), r3(p.y), r3(p.z), r3(p.vx), r3(p.vy), r3(p.vz), r3(p.facing), p.arm, (p.air ? 1 : 0) + (p.block ? 2 : 0) + (p.hit ? 4 : 0), r3(p.diveT || 0), p.arm === 'dig' && p.reachTo ? p.reachTo.map((h) => h.map(r3)) : 0];
+const r2 = (v) => Math.round(v * 100) / 100;               // to the centimetre: short messages get through faster
+const packBody = (p) => [p.life.id, r2(p.x), r2(p.y), r2(p.z), r2(p.vx), r2(p.vy), r2(p.vz), r2(p.facing), p.arm, (p.air ? 1 : 0) + (p.block ? 2 : 0) + (p.hit ? 4 : 0), r2(p.diveT || 0), p.arm === 'dig' && p.reachTo ? p.reachTo.map((h) => h.map(r2)) : 0];
 const LIVES = {};                                        // the same people on both devices, by number
-/** Sent every frame, and nobody minds if one gets lost: where everyone on this device is. */
+// The radio of a phone naps for a tenth of a second now and then, however strong the signal is. So: never let old messages queue up, send every touch twice (once where everything
+// arrives, and again with the positions until the other side says it has it), and work out how old each message really is, so that everyone is drawn where they are by now.
+const SEND = 1 / 30, SLOW = 1 / 8, HOLD = 1200, GONE = 20000;          // seconds between messages; ms of silence until the game waits, and until the match is over
+/** Every message with something to say has a number per friend. They count once and in order, whichever way they come. */
+function tellOne(l, m) { const e = { ...m, i: ++l.sent, T: Math.round(performance.now()) }; l.unread.push(e); if (l.unread.length > 6) l.unread.shift(); l.link.send(e); net.sendT = 0; }
+function streamOne(l, m) { const now = performance.now(); l.link.stream({ ...m, T: Math.round(now), g: l.got, e: l.echo ? [l.echo[0], Math.round(now - l.echo[1])] : 0, ev: l.unread }); }
+/** How long ago the other device sent this, in seconds. The quickest message of the last few seconds shows how far apart the two clocks are. */
+const ageOf = (l, T) => clamp((performance.now() - T - Math.min(l.off, l.off0) + l.rtt * 500) / 1000, 0, .3);
+function onHead(l, m) {
+  const now = performance.now(), d = now - m.T; if (now - l.offAt > 4000) { l.off0 = l.off; l.off = d; l.offAt = now; } l.off = Math.min(l.off, d);
+  if (m.e && m.e[0] !== l.lastE) { l.lastE = m.e[0]; const r = clamp((now - m.e[0] - m.e[1]) / 1000, 0, .4); l.best = Math.min(l.best + .0002, r); l.rtt = l.best; net.rtt = Math.max(...net.links.map((o) => o.rtt)); const over = r - l.best; l.jit = Math.max(l.jit * .98, over); net.every = clamp(over > .07 ? net.every * 1.12 : net.every * .97, SEND, SLOW); /* replies take longer than they could: the air is full, so say less until it clears */ net.jit = Math.max(...net.links.map((o) => o.jit)); }
+  l.echo = [m.T, now]; l.unread = l.unread.filter((e) => e.i > m.g);
+}
+/** Is everyone still there? A short silence and the game waits, on both sides. Time that this device itself was asleep doesn't count. */
+function listen() {
+  const now = performance.now(), slept = now - net.awake; net.awake = now; if (slept > 700) for (const l of net.links) l.seen += slept;
+  for (const l of [...net.links]) if (now - l.seen > GONE) { lostFriend(l.seat, 'lost'); if (!net) return; }
+  const quiet = net.links.some((l) => now - l.seen > HOLD); if (quiet === net.quiet) return; net.quiet = quiet; $('signal').hidden = !quiet; if (!quiet && coop() && net.host) net.dirty = true; // back again: the host says how things stand
+}
+/** Sent all the time, and nobody minds if one gets lost: where everyone on this device is. */
 function stream(dt) {
-  if (performance.now() - net.seen > 6000) return endNet('lost');
-  if ((net.pingT -= dt) < 0) { net.pingT = 1; net.send({ k: 'ping', t: performance.now() }); }
-  const m = { k: 's', n: ++net.n, m: packBody(me), c: called && phase === 'dug' ? tried || (tooFar() && !me.air) ? 2 : 1 : tried && phase === 'dug' ? 2 : 0, call: SET.call };
-  if (vs()) m.a = [packBody(mate), packBody(setter)];
-  else if (net.host) { m.r = [setter, server, hitter, feeder, blocker].map(packBody); m.w = swapped ? 1 : 0; }
-  if (coop() && net.host && phase === 'dug') m.d = dug;
-  if (phase === 'wait' && ourServe) m.sc = r3(Math.max(0, net.clock));
-  if (phase === 'wait' || (phase === 'ready' && foeAI())) m.b = [r3(ball.x), r3(ball.y), r3(ball.z)];
+  if ((net.sendT -= dt) > 0) return; net.sendT = Math.max(0, net.sendT + net.every);
+  const m = { k: 's', n: ++net.n }, b3 = [r3(ball.x), r3(ball.y), r3(ball.z)];
+  if (vs()) { m.m = packBody(me); m.a = [packBody(mate), packBody(setter)]; m.call = SET.call; }
+  else {
+    const mine = [called && phase === 'dug' ? tried || (tooFar() && !me.air) ? 2 : 1 : tried && phase === 'dug' ? 2 : 0, SET.call, called && secondUp() ? goal() : -1]; // are you going for the second ball, what you call, whom you set
+    if (net.host) { net.info[0] = mine; m.i = net.info; m.o = net.at.map(packBody); m.r = [server, hitter, feeder, blocker].map(packBody); m.w = swapped ? 1 : 0; if (phase === 'dug') m.d = dug; }
+    else { m.m = packBody(me); m.i = mine; }
+  }
+  if (phase === 'wait' && ourServe) m.sc = r3(Math.max(0, net.clock)); else if (phase === 'mserve' && net.host) m.sc = net.peer.sc;
+  if (phase === 'wait' || (phase === 'ready' && foeAI()) || (phase === 'mserve' && net.host)) m.b = b3;
   net.stream(m);
 }
 /** What the other device last said about a body it moves. */
-function aim(p, b, k) {
+function aim(p, b, k, age = 0) {
   const [, x, y, z, vx, vy, vz, facing, arm, bits, dive, reach] = b, was = p.pup;
-  p.pup = { x: x * k, y, z: z * k, vx: vx * k, vy, vz: vz * k, facing: k < 0 ? facing + Math.PI : facing, air: !!(bits & 1), block: !!(bits & 2), hit: !!(bits & 4), diveT: dive, age: 0 };
+  p.pup = { x: x * k, y, z: z * k, vx: vx * k, vy, vz: vz * k, facing: k < 0 ? facing + Math.PI : facing, air: !!(bits & 1), block: !!(bits & 2), hit: !!(bits & 4), diveT: dive, age };
   if (reach) p.reachTo = reach; if (p.arm !== arm) { p.arm = arm; p.armT = 0; }
   if (!was) Object.assign(p, { x: p.pup.x, y, z: p.pup.z });
 }
-function onStream(m) {
-  if (m.n < net.last) return; net.last = m.n; Object.assign(net.peer, { c: m.c, call: m.call, b: m.b, sc: m.sc }); // an old one that came late
-  if (coop()) {
-    aim(mate, m.m, 1); if (m.d && phase === 'dug') dug = Math.min(dug, m.d);
-    if (m.r) { if (m.r[0][8].startsWith('point')) m.r[0][8] = highArm(); /* you see where your own high ball would go */ swapped = !!m.w; [setter, server, hitter, feeder, blocker].forEach((p, i) => { const l = LIVES[m.r[i][0]]; if (l && p.life !== l) p.life = l; aim(p, m.r[i], 1); }); }
+function onStream(m, from) {
+  if (m.n < from.last) return; from.last = m.n; const age = ageOf(from, m.T);      // an old one that came late
+  if (vs()) {
+    Object.assign(net.peer, { b: m.b, sc: m.sc });
+    for (const b of [m.m, ...m.a]) { let p = net.who[b[0]]; if (!p) p = net.who[b[0]] = net.free.pop(); if (p) aim(p, b, -1, age); } // three people in red, in no particular order
     return;
   }
-  for (const b of [m.m, ...m.a]) { let p = net.who[b[0]]; if (!p) p = net.who[b[0]] = net.free.pop(); if (p) aim(p, b, -1); } // three people in red, in no particular order
+  if (net.host) { net.info[from.seat] = m.i; aim(net.at[from.seat], m.m, 1, age); if (from.seat === net.turn) Object.assign(net.peer, { b: m.b, sc: m.sc }); return; }
+  Object.assign(net.peer, { b: m.b, sc: m.sc }); if (m.d && phase === 'dug') dug = Math.min(dug, m.d);
+  net.at.forEach((p, s) => { if (s === net.seat) return; net.info[s] = m.i[s]; if (m.o[s][8].startsWith('point')) m.o[s][8] = highArm(); /* you see where your own high ball would go */ aim(p, m.o[s], 1, age); });
+  swapped = !!m.w; [server, hitter, feeder, blocker].forEach((p, i) => { const l = LIVES[m.r[i][0]]; if (l && p.life !== l) p.life = l; aim(p, m.r[i], 1, age); });
 }
 /** Between messages they carry on the way they were going. */
 function movePups(dt) {
   for (const p of [mate, setter, server, hitter, feeder, blocker]) {
     const u = p.pup; if (!u) continue; u.age += dt;
-    const t = Math.min(u.age, .15), x = u.x + u.vx * t, z = u.z + u.vz * t, y = u.air ? Math.max(0, u.y + u.vy * t - G * t * t / 2) : u.y, near = Math.hypot(x - p.x, z - p.z) < 1.2 ? Math.min(1, dt * 25) : 1;
+    const t = Math.min(u.age + .04, .24), x = u.x + u.vx * t, z = u.z + u.vz * t, y = u.air ? Math.max(0, u.y + u.vy * t - G * t * t / 2) : u.y, near = Math.hypot(x - p.x, z - p.z) < 1.2 ? Math.min(1, dt * 25) : 1;
     if (u.air !== p.air) p.squash = u.air ? -.12 : .2;
     p.x += (x - p.x) * near; p.z += (z - p.z) * near; p.y += (y - p.y) * (u.air ? Math.min(1, dt * 45) : 1); p.facing = u.facing;
-    p.vx = u.vx; p.vy = u.vy - (u.air ? G * t : 0); p.vz = u.vz; p.air = u.air; p.block = u.block; p.hit = u.hit; p.diveT = u.diveT ? u.diveT + t : 0;
+    p.vx = u.vx; p.vy = u.vy - (u.air ? G * t : 0); p.vz = u.vz; p.air = u.air; p.block = u.block; p.hit = u.hit; p.diveT = u.diveT ? u.diveT + Math.min(u.age, .22) : 0;
   }
   const b = net.peer.b; if (b && (phase === 'ready' || phase === 'mserve')) Object.assign(ball, { x: vs() ? -b[0] : b[0], y: b[1], z: vs() ? -b[2] : b[2], vx: 0, vy: 0, vz: 0, g: G, shot: null, blocked: false }); // in the server's hands
 }
@@ -2805,29 +2868,31 @@ function movePups(dt) {
 function tellBall() {
   if (!net.dirty) return; net.dirty = false;
   const ours = lastTouch.team === 'us', toss = ourServe && phase === 'set';
-  const tell = coop() && net.host ? !['dead', 'over', 'final'].includes(phase) || phase === 'final'
+  const tell = coop() && net.host ? phase !== 'over' && (phase !== 'dead' || live) /* dead but live: off their arms, on its way out */
     : phase === 'wait' || toss || (ours && (['assist', 'hit', 'dug', 'back'].includes(phase) || (vs() && phase === 'set') || (phase === 'in' && lastTouch.what === 'block')));
   if (!tell) return;
   const e = { k: 'b', ph: phase, toss, b: ['x', 'y', 'z', 'vx', 'vy', 'vz', 'g', 'float', 'wob', 'wobAt'].map((k) => ball[k] || 0), q: !!ball.quick, r: ball.rise || 0, bl: !!ball.blocked, sh: ball.shot, t: [lastTouch.team, lastTouch.what, !!lastTouch.free], dug, wobble, live,
-    by: passer === me ? 'me' : passer === mate ? 'mate' : 'setter', sp: surprise };
+    by: coop() ? net.at.indexOf(passer) : 0, sp: surprise };
+  if (coop()) { e.sv = net.turn; if (phase === 'set') e.to = net.seat; else if (strike) e.to = net.at.indexOf(strike.p); } // whose serve, and who gets the set
   if (phase === 'set' || phase === 'assist') { const t = (phase === 'set' && !toss ? setTo(hitHeight()) : fallTo(hitHeight())) ?? .5, b = at(t); e.at = [b.x, b.z, t]; }
-  if (strike && phase === 'assist') e.strike = { mine: strike.p === mate, q: strike.q, x: strike.x, fool: strike.fool };
+  if (strike && phase === 'assist') e.strike = { q: strike.q, x: strike.x, fool: strike.fool };
   if (coop() && net.host && shot) e.foe = { serve: !!shot.serve, who: shot.who === server ? 1 : 0, float: !!shot.float, jump: shot.jump, wait: shot.wait || 0, from: shot.from, to: shot.to, name: shot.name || '' };
   net.send(e);
 }
 /** The other device touched the ball, or moved the rally on. */
-function onBall(e) {
+function onBall(e, from) {
   const k = vs() ? -1 : 1, team = vs() ? flip(e.t[0]) : e.t[0], serve = e.t[1] === 'serve';
   if (phase === 'final' && e.ph !== 'wait' && e.ph !== 'mserve') return;
   if (coop() && net.host) { // two of you can go for the same ball: the host decides who got it, and says so again if the other one thinks otherwise
     const ok = { wait: ['mserve', 'mtoss'], set: ['mserve', 'mtoss'], dug: ['in'], assist: ['dug'], hit: serve ? ['mtoss', 'mserve'] : ['set', 'assist', 'dug'], back: ['in'], in: ['in'] }[e.ph];
     if (!ok || !ok.includes(phase) || (!live && !['wait', 'set'].includes(e.ph) && !serve)) { if (live) net.dirty = true; return; }
+    if (net.links.length > 1) { e.late = ageOf(from, e.T) + (e.late || 0); net.send(e, from.seat); } // the third one hears it from you
   } else if (vs() && !live && !serve && e.ph !== 'wait' && !e.toss) return;
   const put = () => {
     const [x, y, z, vx, vy, vz, g, float, wob, wobAt] = e.b; Object.assign(ball, { x: x * k, y, z: z * k, vx: vx * k, vy, vz: vz * k, g, float: float * k, wob, wobAt, quick: false, rise: 0, wide: 0, blocked: e.bl, shot: e.sh });
     lastTouch = { team, what: e.t[1] }; if (e.t[2]) lastTouch.free = true; trail = []; gold = false; net.hold = 0;
   };
-  const to = (p) => { setPhase(p); const t = Math.min(.12, net.rtt / 2); phaseT = t; if (ball.y > .4 && (ball.vx || ball.vy || ball.vz)) { const b = at(t), { x, z } = ball; if (b.y > .3) { Object.assign(ball, b, { vy: ball.vy - ball.g * t }); crossNet(x, z); } } }; // it left a moment ago
+  const to = (p) => { setPhase(p); const t = Math.min(.3, ageOf(from, e.T) + (e.late || 0)); phaseT = t; if (ball.y > .4 && (ball.vx || ball.vy || ball.vz)) { const b = at(t), { x, z } = ball; if (b.y > .3) { Object.assign(ball, b, { vy: ball.vy - ball.g * t }); crossNet(x, z); } } }; // it left a moment ago
   const at3 = e.at || [0, 1, .5], foe = (o) => ({ who: hitter, serve: false, jump: jumpHeight(), tip: false, decoy: null, float: false, name: e.q || e.r ? 'quick' : 'high', from: { x: at3[0] * k, y: hitHeight(), z: at3[1] * k }, to: { x: 0, y: R, z: 6 }, wait: at3[2], ...o });
   const quiet = () => { ourServe = false; mark = null; meter = null; me.hit = false; me.key = null; called = tried = false; strike = null; };
   if (e.ph === 'wait') {                                                       // they have the ball and are about to serve
@@ -2843,21 +2908,22 @@ function onBall(e) {
   net.dirty = false;
 }
 const hitSound = () => { smack(.55); shake = .25; };
-/** Co-op: the same side of the net, so only "me" and "you" trade places. */
+/** Co-op: the same side of the net, and everyone goes by their seat. */
 function coopBall(e, put, to, serve) {
+  if (e.ph === 'dead') { put(); to('dead'); strike = null; tone(170, 70, .14, .4); puff(ball.x, ball.y, ball.z, 20, 4, '#fff'); return; }
   if (e.foe) { const f = e.foe; shot = { ...f, who: f.who ? server : hitter, decoy: null, tip: false }; }
-  if (e.ph === 'mserve') { quietBall(); return weServe(); }
+  if (e.ph === 'mserve') { quietBall(); return e.sv === net.seat ? weServe() : setPhase('mserve'); }
   if (e.ph === 'ready') { quietBall(); return setPhase('ready'); }
   if (e.ph === 'final') return setPhase('final');
   put(); live = e.live; if (live) call = '';
   if (e.ph === 'dug') {
-    dug = e.dug; wobble = e.wobble; passer = { me: mate, mate: me, setter }[e.by]; called = tried = walked = surprise = false; me.hit = false; me.key = null; me.jumpBuf = 0; meter = null; swapHitter(true); to('dug');
+    dug = e.dug; wobble = e.wobble; passer = net.at[e.by]; called = tried = walked = surprise = false; me.hit = false; me.key = null; me.jumpBuf = 0; meter = null; swapHitter(true); to('dug');
     gold = dug === 3; tone(170, 70, .14, .4); puff(ball.x, ball.y, ball.z, dug === 3 ? 30 : 8, 3, dug === 3 ? '#ffd23d' : '#fff'); return;
   }
-  if (e.ph === 'set' || (e.ph === 'assist' && e.strike.mine)) { // a set for one of you: "set" is always the one who gets it
-    const mine = e.ph === 'assist'; ball.quick = e.q; ball.rise = e.r; called = tried = false; strike = mine ? null : { p: mate, human: true, q: .9, x: e.at[0], to: null, fool: rnd(.6) }; to(mine ? 'set' : 'assist'); tone(420, 300, .12, .1, 'triangle'); return;
+  if (e.ph === 'set' || e.ph === 'assist') { // "set" is always the one who gets it, for the others it is an assist
+    const mine = e.to === net.seat, cpu = e.to === net.cpu, g = e.strike || { q: .9, fool: rnd(.6) }; if (!cpu) { ball.quick = e.q; ball.rise = e.r; }
+    called = tried = false; strike = mine ? null : { p: net.at[e.to], human: !cpu, q: g.q, x: g.x ?? e.at[0], to: null, run: false, fool: g.fool }; to(mine ? 'set' : 'assist'); tone(420, 300, .12, .1, 'triangle'); return;
   }
-  if (e.ph === 'assist') { strike = { p: setter, q: e.strike.q, x: e.strike.x, to: null, run: false, fool: e.strike.fool }; called = tried = false; to('assist'); tone(420, 300, .12, .1, 'triangle'); return; }
   if (e.ph === 'hit') { surprise = e.sp; if (serve) live = true; if (e.t[1] !== 'block') { if (e.sh === 'tip') tone(520, 340, .08, .2); else if (!e.t[2]) hitSound(); else tone(170, 70, .14, .4); } else hitSound(); }
   else if (['in', 'back'].includes(e.ph)) hitSound(); else tone(300, 200, .08, .08);
   if (e.ph === 'in' && phase === 'in' && !net.host) return;                    // fingertips: the same rally goes on
@@ -2880,21 +2946,55 @@ function farNet(y0, z0) {
 function bounce() { ball.y = R; ball.shot = null; ball.g = G; if (net.hold) { ball.vx = ball.vy = ball.vz = 0; return; } ball.vy *= -.55; ball.vx *= .7; ball.vz *= .7; if (ball.vy < .6) ball.vy = 0; }
 /** Co-op host: your friend may just have got to it, and the news is still on its way. */
 function friendLate(dt) {
-  if (!coop() || !net.host || !live || ball.z <= 0 || Math.hypot(ball.x - mate.x, ball.z - mate.z) > 2.2) return false;
-  net.hold += dt; if (net.hold < Math.min(.25, .04 + net.rtt * 1.5)) return true; net.hold = 0; return false;
+  if (!coop() || !net.host || !live || ball.z <= 0 || !net.links.some((l) => Math.hypot(ball.x - net.at[l.seat].x, ball.z - net.at[l.seat].z) <= 2.2)) return false;
+  net.hold += dt; if (net.hold < Math.min(.3, .04 + net.rtt * 1.5 + net.jit)) return true; net.hold = 0; return false;
 }
-// ---------- co-op: your setter, with two people to set ----------
+// ---------- co-op: anyone can set. The hitters say what they want, whoever takes the second ball says who gets it ----------
+/** The other two seats, left to right on the button. */
+const friends = () => [0, 1, 2].filter((s) => s !== net.seat);
+/** What that seat calls. The computer wants a high ball on the side your other friend leaves free. */
+const callAt = (s) => s === net.seat ? SET.call : s !== net.cpu ? net.info[s][1] : '678C'.includes(net.seat === net.cpu ? SET.call : callAt(friends().find((o) => o !== s))) ? '1' : '7';
+/** Has somebody else taken the second ball, and will they get there? */
+const taken = () => coop() && friends().some((s) => s !== net.cpu && net.info[s][0] === 1);
+/** You both called it before you could know about each other: the lower seat keeps it. */
+const rival = () => friends().some((s) => s < net.seat && s !== net.cpu && net.info[s][0] === 1);
+/** Whom your set goes to: the one you picked, or else whoever is in the better spot to hit what they call. */
+function goal() {
+  if (net.pick >= 0) return net.pick;
+  const far = (s) => { const p = net.at[s], c = runnable(callAt(s), dug); return Math.hypot(SET_X[c.row][c.place] - p.x, SET_Z[c.row] + 1.5 - p.z) + (p.diveT ? 9 : 0) + (s === net.cpu ? 1.5 : 0) - (s === net.like ? .8 : 0); };
+  const [a, b] = friends(); return net.like = far(a) <= far(b) ? a : b;
+}
+/** Somebody is setting you, or has set you. */
+const mineNext = () => phase === 'dug' ? friends().some((s) => net.info[s][0] === 1 && net.info[s][2] === net.seat) : phase === 'set' && !ourServe;
+/** Your set for a friend: exactly what they called, off a good pass with your hands. Otherwise a high ball. */
+function setFriend(s, hands, q, miss) {
+  const was = [SET.call, dug]; SET.call = callAt(s); if (!hands) dug = 1; const set = nextSet(); [SET.call, dug] = was;
+  const k = miss * (set.quick ? .25 : .7); set.to.x = clamp(set.to.x + rnd(k), -4.3, 4.3); set.to.z = Math.max(.6, set.to.z + rnd(k * .6)); set.peak = Math.max(set.peak, ball.y + .1);
+  if (hands) { setArm(me, 'set'); me.armT = 0; me.squash = -.06; } else reachFor(me);
+  Object.assign(ball, launchSet(set), { g: G, shot: null, quick: set.quick, rise: set.rise }); touched('us', 'set'); trail = []; gold = false; called = tried = false;
+  strike = { p: net.at[s], human: true, q, x: set.to.x, to: null, fool: rnd(.6) }; setPhase('assist');
+  if (q > .9) { pulse = { x: me.x, z: me.z, t: 0 }; tone(784, 1046, .12, .12, 'triangle'); } else tone(420, 300, .12, .14, 'triangle');
+  puff(ball.x, ball.y, ball.z, q > .9 ? 16 : 6, 2, q > .9 ? '#ffd23d' : '#fff'); return true;
+}
+/** The split button, one half per friend in their colour with what they call. Your own call lights up when the set is for you. */
+const picks = [$('bPickL'), $('bPickR')], pickKeys = $('pickKeys'); let pickState = '';
+function syncPicks() {
+  const on = coop() && phase !== 'final', can = on && (called ? secondUp() : callable()), aim2 = on && called && secondUp() ? goal() : -1, state = on ? [can, aim2, net.cpu, ...friends().map(callAt), mineNext(), touch].join('|') : ''; if (state === pickState) return; pickState = state;
+  bCalls.classList.toggle('mine', on && mineNext()); pickKeys.hidden = !on || touch; if (!on) return;
+  friends().forEach((s, i) => { for (const b of [picks[i], pickKeys.children[i].firstChild]) { b.textContent = callAt(s); b.style.background = shirt(net.at[s]); b.style.color = s ? '#fff' : '#141a2c'; b.classList.toggle('off', !can); b.classList.toggle('pick', aim2 === s); } });
+}
+// ---------- co-op: the computer's setter, with two people to set ----------
 /** Your friend goes for the second ball: your setter gets out of the way, or saves it if they won't make it. */
 function friendSecond(dt) {
-  if (!coop() || !net.host || !net.peer.c || passer === mate) return false;
-  if (net.peer.c === 1) runTo(setter, ...wing(setter), FEEL.mateRun, dt); else saveSecond(dt);
+  if (!coop() || !crewAI() || passer === mate) return false; const c = net.info[net.at.indexOf(mate)][0]; if (!c) return false;
+  if (c === 1) runTo(setter, ...wing(setter), FEEL.mateRun, dt); else saveSecond(dt);
   return true;
 }
 /** Who gets the set: mixed up, but rather someone who is on their feet and near where their play is hit. */
 function coopSet() {
   const ready = (p, id) => { const c = runnable(id, dug), far = Math.hypot(SET_X[c.row][c.place] - p.x, SET_Z[c.row] + 1.5 - p.z); return p.diveT ? .05 : (p.air ? 3 : 1) * (far < 2.5 ? 1.6 : far < 4.5 ? 1 : .5) * (net.lastSet === p ? .7 : 1); };
-  const a = ready(me, SET.call), b = ready(mate, net.peer.call), friend = Math.random() * (a + b) > a, mine = SET.call; net.lastSet = friend ? mate : me;
-  if (friend) SET.call = net.peer.call; const set = nextSet(); SET.call = mine;
+  const a = ready(me, SET.call), call2 = callAt(net.at.indexOf(mate)), b = ready(mate, call2), friend = Math.random() * (a + b) > a, mine = SET.call; net.lastSet = friend ? mate : me;
+  if (friend) SET.call = call2; const set = nextSet(); SET.call = mine;
   Object.assign(ball, launchSet(set), { quick: set.quick, rise: set.rise }); touched('us', 'set'); trail = []; gold = false; tone(420, 300, .12, .1, 'triangle');
   strike = friend ? { p: mate, human: true, q: .9, x: set.to.x, to: null, fool: rnd(.6) } : null; setPhase(friend ? 'assist' : 'set');
 }
@@ -2902,8 +3002,8 @@ function coopSet() {
 function coopCover(dt) {
   if (phase !== 'assist' && phase !== 'hit') strike = null;
   const up = (p) => p.block || (theirAttack() && p.z < FEEL.blockZone + .3); if (phase !== 'in') covering = up(me) || up(mate);
-  const s = passSpot(), d = (p) => Math.hypot(s.x - p.x, s.z - p.z); mateGoes = !!s && d(mate) < d(me) - .3;   // only for the colour of the ring
-  if (!net.host || serveMode() || phase === 'mserve' || phase === 'mtoss') return;
+  const s = passSpot(), d = (p) => Math.hypot(s.x - p.x, s.z - p.z); mateGoes = !!s && friends().some((o) => o !== net.cpu && d(net.at[o]) < d(me) - .3);   // only for the colour of the ring
+  if (!crewAI() || serveMode() || phase === 'mserve' || phase === 'mtoss') return;
   if (strike && strike.human) { runTo(setter, strike.x - (Math.sign(strike.x) || 1) * 1.7, 3.6, 4.8, dt); return; }
   if (!covering || !['theirs', 'feed', 'in'].includes(phase)) return;
   const at0 = up(me) ? me : mate, plan = phase === 'in' && phaseT > FEEL.mateReact && !leaveIt(.1) && !setter.diveT && !setter.air && s && Math.min(d(me), d(mate)) > FEEL.passReach && meetPlan(setter, 1);
@@ -2913,47 +3013,74 @@ function coopCover(dt) {
 }
 // ---------- a match: start, rematch, end ----------
 function firstServe() {
-  if (coop() && net.host) { net.turn = 1; net.weHad = false; weServe(); } else if (net.host) weServe(); else setPhase(vs() ? 'ready' : 'mserve');
+  if (coop() && net.host) { net.turn = 2; net.weHad = false; if (net.cpu === 2) net.turn = 1; weServe(); } else if (net.host) weServe(); else setPhase(vs() ? 'ready' : 'mserve');
   net.hold = 0; net.dirty = net.host;
 }
-/** link: how to reach the other device. { send(message), stream(message), close() } */
-function startNet({ mode, win, host, link }) {
-  for (const p of cast()) LIVES[p.life.id] = p.life;
-  const rules = SLIDERS.filter((o) => o.tab === 'game').map((o) => [o.key, FEEL[o.key], o.first]);
-  net = { mode, host, link, send: (m) => { if (net) link.send(m); }, stream: (m) => link.stream(m), dirty: false, n: 0, last: -1, rtt: .02, pingT: 0, seen: performance.now(), hold: 0, clock: SERVE_TIME, turn: 0, weHad: false, lastSet: null,
-    peer: { c: 0, call: '1', b: null }, who: {}, free: Math.random() < .5 ? [hitter, server, feeder] : [server, hitter, feeder], keep: { rules, side: SET.side, blocker: SET.blocker, mode: MODE } };
+/** links: how to reach the others, [{ seat, link: { send(message), stream(message), close() } }]. The host has one for each friend, a friend only the one to the host. */
+function startNet({ mode, win, host, link, links = [{ seat: host ? 1 : 0, link }], seat = host ? 0 : 1, players = 2 }) {
+  for (const [p, l] of LIFE6) p.life = l; // after a 6v6
+  const all = cast(); for (const p of all) LIVES[p.life.id] = p.life;
+  const rules = SLIDERS.filter((o) => o.tab === 'game').map((o) => [o.key, FEEL[o.key], o.first]), out = (how) => (m, not) => { if (net) for (const l of net.links) if (l.seat !== not) how(l, m); };
+  net = { mode, host, seat, cpu: players > 2 ? -1 : 2, links: links.map((l) => ({ ...l, seen: performance.now(), last: -1, rtt: .02, best: .4, jit: 0, sent: 0, got: 0, unread: [], echo: null, lastE: -1, off: 1e15, off0: 1e15, offAt: performance.now() })), send: out(tellOne), stream: out(streamOne), awake: performance.now(), quiet: false, sendT: 0, jit: 0, every: SEND, dirty: false, n: 0, rtt: .02, hold: 0, clock: SERVE_TIME, turn: 0, weHad: false, lastSet: null, pick: -1, like: -1,
+    at: seat === 0 ? [me, mate, setter] : seat === 1 ? [mate, me, setter] : [mate, setter, me], info: [0, 1, 2].map(() => [0, '1', -1]),
+    peer: { b: null }, who: {}, free: Math.random() < .5 ? [hitter, server, feeder] : [server, hitter, feeder], keep: { rules, side: SET.side, blocker: SET.blocker, mode: MODE, lives: all.map((p) => [p, p.life]) } };
+  if (coop()) { const l = [me.life, mate.life, setter.life]; net.at.forEach((p, s) => { p.life = l[s]; }); } // the same three people on every screen
   for (const [key, , first] of rules) FEEL[key] = first;                       // everyone plays by the same numbers
-  SET.blocker = 'on'; WIN = win; if (coop()) SET.side = host ? 'left' : 'right';
-  MODE = 'three'; TRAIN = false; menu.style.display = 'none'; root.classList.add('playing', 'net'); root.classList.toggle('guest', !host); openDrawer(false); letGo(); tab = 'you'; swapped = false; speed = null; $('bReplay').hidden = true; $('bAgain').hidden = !host; syncCalls(); refresh(); resetPlay();
-  for (const p of coop() ? host ? [mate] : [mate, setter, server, hitter, feeder, blocker] : [server, hitter, feeder]) aim(p, packBody(p), 1); // from now on the other device moves these
+  SET.blocker = 'on'; WIN = win; if (coop()) SET.side = seat === 1 ? 'right' : 'left';
+  MODE = 'three'; TRAIN = false; menu.style.display = 'none'; root.classList.add('playing', 'net'); root.classList.toggle('coop', coop()); root.style.setProperty('--me', shirt(me)); root.style.setProperty('--ink', seat ? '#fff' : '#141a2c'); root.classList.toggle('guest', !host); openDrawer(false); letGo(); tab = 'you'; swapped = false; speed = null; $('bReplay').hidden = true; $('bAgain').hidden = !host; syncCalls(); refresh(); resetPlay();
+  for (const p of coop() ? host ? players > 2 ? [mate, setter] : [mate] : [mate, setter, server, hitter, feeder, blocker] : [server, hitter, feeder]) aim(p, packBody(p), 1); // from now on the other device moves these
   if (!coop()) blocker.pup = null;
-  try { navigator.wakeLock.request('screen').then((l) => { if (net) net.wake = l; else l.release(); }, () => {}); } catch { /* the screen may go to sleep */ }
+  stayAwake();
 }
+function stayAwake() { try { navigator.wakeLock.request('screen').then((l) => { if (net) net.wake = l; else l.release(); }, () => {}); } catch { /* the screen may go to sleep */ } }
+document.addEventListener('visibilitychange', () => { if (net && !document.hidden) stayAwake(); }); // the phone forgets it when you look at something else
 function rematch() { if (net.host) { net.send({ k: 'again' }); resetPlay(); } }
-function onNet(m) {
-  if (!net) return; net.seen = performance.now();
-  if (m.k === 's') onStream(m); else if (m.k === 'b') onBall(m); else if (m.k === 'point') onPoint(m);
-  else if (m.k === 'ping') net.send({ k: 'pong', t: m.t }); else if (m.k === 'pong') net.rtt = lerp(net.rtt, clamp((performance.now() - m.t) / 1000, 0, .4), .3);
-  else if (m.k === 'side') { if (coop()) { SET.side = m.v === 'left' ? 'right' : 'left'; syncCalls(); } }
-  else if (m.k === 'late') { if (coop() && net.host && phase === 'mserve') serveLate(); }
-  else if (m.k === 'again') { resetPlay(); } else if (m.k === 'bye') endNet('left');
+function onNet(m, seat = net && net.links[0].seat) {
+  const from = net && net.links.find((l) => l.seat === seat); if (!from) return; from.seen = performance.now();
+  if (m.k !== 's') return hear(m, from);
+  onHead(from, m); for (const e of m.ev) { hear(e, from); if (!net) return; } onStream(m, from);
+}
+function hear(m, from) {
+  if (m.i !== from.got + 1) return; from.got = m.i; const { seat } = from;       // heard already, or one before it is still on its way
+  if (m.k === 'b') onBall(m, from); else if (m.k === 'point') onPoint(m);
+  else if (m.k === 'late') { if (coop() && net.host && phase === 'mserve' && seat === net.turn) serveLate(); }
+  else if (m.k === 'again') resetPlay(); else if (m.k === 'gone') toCpu(m.seat); else if (m.k === 'bye') lostFriend(seat, 'left');
+}
+/** Somebody is no longer there. With one friend left you play on, and the computer takes the empty place. */
+function lostFriend(seat, why) {
+  if (!net) return; const l = net.links.find((o) => o.seat === seat); if (!l) return;
+  if (!net.host || net.links.length < 2) return endNet(why);
+  net.links = net.links.filter((o) => o !== l); setTimeout(() => l.link.close(), 200); net.send({ k: 'gone', seat }); toCpu(seat);
+}
+function toCpu(seat) {
+  net.cpu = seat; net.info[seat] = [0, '1', -1]; if (net.pick === seat) net.pick = -1;
+  if (net.host) {
+    if (net.at[seat] !== setter) { // the computer always plays the body called setter, so the two trade places
+      const was = { ...setter }, turn = (p) => p === mate ? setter : p === setter ? mate : p; Object.assign(setter, mate); Object.assign(mate, was); net.at = [me, setter, mate]; passer = turn(passer); net.lastSet = null; if (strike) strike.p = turn(strike.p); party = null;
+    }
+    setter.pup = null; Object.assign(setter, { block: false, hit: false }); if (!setter.diveT) setArm(setter, 'idle');
+    if (net.turn === seat && (phase === 'mserve' || phase === 'mtoss')) { quietBall(); net.peer = { b: null }; net.weHad = false; weServe(); }
+  }
+  if (strike && net.at.indexOf(strike.p) === seat) Object.assign(strike, { human: false, run: false, to: null });
 }
 /** Puts everything back the way it is when you play alone. */
 function closeNet() {
-  const { rules, side, blocker: b } = net.keep; if (net.wake) net.wake.release().catch(() => {}); const l = net.link; net = null; setTimeout(() => l.close(), 200);
-  for (const [key, v] of rules) FEEL[key] = v; SET.side = side; SET.blocker = b; WIN = 5; for (const p of cast()) p.pup = null; swapped = false; ourServe = false; root.classList.remove('net', 'guest'); $('bAgain').hidden = false; syncCalls();
+  const { rules, side, blocker: b } = net.keep; if (net.wake) net.wake.release().catch(() => {}); const { links } = net; for (const [p, l] of net.keep.lives) p.life = l; net = null; $('signal').hidden = true; setTimeout(() => links.forEach((l) => l.link.close()), 200);
+  for (const [key, v] of rules) FEEL[key] = v; SET.side = side; SET.blocker = b; WIN = 5; for (const p of cast()) p.pup = null; swapped = false; ourServe = false; root.classList.remove('net', 'guest', 'coop'); $('bAgain').hidden = false; syncCalls();
 }
 function leaveNet() { net.send({ k: 'bye' }); closeNet(); }
 function endNet(why) { closeNet(); openMenu(); openLink(why === 'lost' ? 'The connection was lost' : 'Your friend left'); }
 // ---------- finding each other ----------
 // No server: the two devices swap a short code each way, as QR codes, and then talk directly over the Wi-Fi or hotspot they share. The host shows its code, the friend scans it
 // and shows a reply, the host scans that. The host's code is a link when the game is on a website, so the phone's own camera can open it the first time.
-const NETV = 4;                                          // both sides must speak the same version
-const linkEl = $('link'); let lk = null, plan = { mode: 'vs', win: 15 }; // the connection being made, and the match the host picked
+const NETV = 6;                                          // both sides must speak the same version
+const linkEl = $('link'); let lk = null, joined = [], plan = { mode: 'vs', win: 15, players: 2 }; // the connection being made, and the match the host picked
 const linkOpen = () => !linkEl.hidden;
 function openLink(note = '') { dropLink(); linkEl.hidden = false; menu.style.display = 'none'; page('home', note); }
 function shutLink() { dropLink(); linkEl.hidden = true; menu.style.display = 'flex'; }
-function dropLink() { const l = lk; lk = null; stopCam(); if (l && l.pc) l.pc.close(); }
+function dropLink() { const all = [lk, ...joined]; lk = null; joined = []; stopCam(); for (const l of all) if (l && l.pc) l.pc.close(); }
+/** Something went wrong with this one. A friend who is already in stays in. */
+function failLink(l, note) { if (joined.length && !joined.includes(l)) { l.pc.close(); host(true, note); } else openLink(note); }
 const CAPTION = { vs: 'Versus', coop: 'Co-op' };
 /** One screen at a time. */
 function page(name, note = '') {
@@ -2961,20 +3088,20 @@ function page(name, note = '') {
   const text = `<button class="small" data-go="text">No camera?</button><div class="txt" hidden><button data-go="copy">Copy my code</button><input id="paste" placeholder="Paste their code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Their code"><button data-go="paste">OK</button></div>`;
   const html = {
     home: `<h2>Play together</h2><div class="two"><button data-go="setup">Host</button><button data-go="join">Join</button></div>`,
-    setup: `<div class="seg">${pick('mode', 'vs', 'Versus')}${pick('mode', 'coop', 'Co-op')}</div><div class="seg"><span>First to</span>${[5, 15, 25].map((n) => pick('win', n, n)).join('')}</div><button class="go" data-go="host">Show code</button>`,
-    host: `<div class="pair"><figure><canvas id="qr"></canvas><figcaption>1. Your friend scans this</figcaption></figure><figure><video id="cam" playsinline muted></video><figcaption>2. Point at their reply</figcaption></figure></div>${text}`,
+    setup: `<div class="seg">${pick('mode', 'vs', 'Versus')}${pick('mode', 'coop', 'Co-op')}</div>${plan.mode === 'coop' ? `<div class="seg"><span>Players</span>${[2, 3].map((n) => pick('players', n, n)).join('')}</div>` : ''}<div class="seg"><span>First to</span>${[5, 15, 25].map((n) => pick('win', n, n)).join('')}</div><button class="go" data-go="host">Show code</button>`,
+    host: `<div class="pair"><figure><canvas id="qr"></canvas><figcaption>1. ${joined.length ? 'Player 3' : 'Your friend'} scans this</figcaption></figure><figure><video id="cam" playsinline muted></video><figcaption>2. Point at their reply</figcaption></figure></div>${joined.length ? '<button class="small" data-go="two">Start with 2</button>' : ''}${text}`,
     join: `<figure><video id="cam" class="big" playsinline muted></video><figcaption>Point at the host's code</figcaption></figure>${text}`,
     reply: `<figure><canvas id="qr" class="big"></canvas><figcaption>Show this to the host</figcaption></figure>${text}`,
-    wait: `<h2>Connecting</h2>`, count: `<h2>${CAPTION[plan.mode]}, first to ${plan.win}</h2><b class="num">3</b>`,
+    wait: `<h2>Connecting</h2>`, hold: `<h2>You're in</h2><p>Waiting for player 3</p>`, count: `<h2>${CAPTION[plan.mode]}, first to ${plan.win}</h2><b class="num">3</b>`,
   }[name];
   linkEl.innerHTML = `<button class="back" data-go="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="page ${name}">${html}<p class="note" role="status"></p></div>`; say(note); if (lk) lk.page = name;
 }
 const say = (t) => { const n = linkEl.querySelector('.note'); if (n) n.textContent = t; };
 linkEl.onclick = (e) => {
-  const b = e.target.closest('button'); if (!b) return; startAudio(); b.blur(); const { go, mode, win } = b.dataset;
-  if (mode) { plan.mode = mode; return page('setup'); } if (win) { plan.win = +win; return page('setup'); }
+  const b = e.target.closest('button'); if (!b) return; startAudio(); b.blur(); const { go, mode, win, players } = b.dataset;
+  if (mode) { plan.mode = mode; return page('setup'); } if (win) { plan.win = +win; return page('setup'); } if (players) { plan.players = +players; return page('setup'); }
   if (go === 'back') { if (!lk && linkEl.querySelector('.home')) shutLink(); else openLink(); }
-  else if (go === 'setup') page('setup'); else if (go === 'host') host(); else if (go === 'join') join();
+  else if (go === 'setup') page('setup'); else if (go === 'host') host(); else if (go === 'join') join(); else if (go === 'two') { const l = lk; lk = null; stopCam(); if (l) l.pc.close(); everyoneIn(); }
   else if (go === 'text') { b.hidden = true; linkEl.querySelector('.txt').hidden = false; if (lk && !lk.code) linkEl.querySelector('[data-go=copy]').hidden = true; }
   else if (go === 'copy') copyCode(b); else if (go === 'paste') onCode($('paste').value);
 };
@@ -2983,48 +3110,57 @@ async function copyCode(b) {
 }
 // ---- the codes. Only what the other side can't guess: a name, a password, a fingerprint and where to find this device
 const b64 = (a) => btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unb64 = (s) => [...atob(s.replace(/-/g, '+').replace(/_/g, '/'))].map((ch) => ch.charCodeAt(0));
-function packCode(sdp, kind) {
+function packCode(sdp, kind, to = '') { // to: a reply says which host code it answers
   const get = (k) => (sdp.match(new RegExp('a=' + k + ':(.*)')) || [])[1].trim(), print = b64(get('fingerprint').split(' ')[1].split(':').map((h) => parseInt(h, 16)));
   const spots = [...sdp.matchAll(/a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/gi)].map((m) => m[1] + '!' + m[2]).sort((a, b) => a.includes(':') - b.includes(':')).slice(0, 3);
-  return ['S' + NETV + kind, get('ice-ufrag'), get('ice-pwd'), print, ...spots].map(encodeURIComponent).join('~');
+  return ['S' + NETV + kind, get('ice-ufrag'), get('ice-pwd'), print, ...(to ? ['@' + to] : []), ...spots].map(encodeURIComponent).join('~');
 }
 function unpackCode(text) {
-  const raw = (text.match(/(?:#j=|SIDEOUT )(\S+)/) || [, text.trim()])[1], [tag, name, pass, print, ...spots] = raw.split('~').map(decodeURIComponent), m = /^S(\d+)([oa])$/.exec(tag || '');
+  const raw = (text.match(/(?:#j=|SIDEOUT )(\S+)/) || [, text.trim()])[1], [tag, name, pass, print, ...more] = raw.split('~').map(decodeURIComponent), spots = more.filter((x) => x[0] !== '@'), re = (more.find((x) => x[0] === '@') || '').slice(1), m = /^S(\d+)([oa])$/.exec(tag || '');
   if (!m || !print) return null;
   const hex = unb64(print).map((v) => v.toString(16).padStart(2, '0').toUpperCase()).join(':');
-  return { v: +m[1], kind: m[2], name, sdp: ['v=0', 'o=- 1 1 IN IP4 127.0.0.1', 's=-', 't=0 0', 'a=group:BUNDLE 0', 'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0', 'a=ice-ufrag:' + name, 'a=ice-pwd:' + pass,
+  return { v: +m[1], kind: m[2], name, re, sdp: ['v=0', 'o=- 1 1 IN IP4 127.0.0.1', 's=-', 't=0 0', 'a=group:BUNDLE 0', 'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0', 'a=ice-ufrag:' + name, 'a=ice-pwd:' + pass,
     'a=fingerprint:sha-256 ' + hex, 'a=setup:' + (m[2] === 'o' ? 'actpass' : 'active'), 'a=mid:0', 'a=sctp-port:5000', 'a=max-message-size:262144', ...spots.map((s, i) => { const [ip, port] = s.split('!'); return `a=candidate:${i + 1} 1 udp ${2113937151 - i} ${ip} ${port} typ host`; }), ''].join('\r\n') };
 }
+const NOWAY = "Couldn't connect. Are you on the same Wi-Fi? Some networks keep devices apart: try a phone's hotspot.";
+/** Everyone the host waits for is here: each friend hears which seat they have, and off you go. */
+function everyoneIn() { plan.players = joined.length + 1; joined.forEach((l, i) => { l.seat = i + 1; l.ev.send(JSON.stringify({ k: 'go', ...plan, seat: l.seat })); }); lk = joined[0]; countdown(lk); }
 /** The connection itself: one channel where everything arrives, in order, and one that is only fast. */
 function makePeer(role) {
-  const pc = new RTCPeerConnection({ iceServers: [] }), l = { role, pc, code: '', page: '', ev: pc.createDataChannel('ev', { negotiated: true, id: 1 }), st: pc.createDataChannel('st', { negotiated: true, id: 2, ordered: false, maxRetransmits: 0 }) };
-  l.ev.onopen = () => { if (lk !== l) return; stopCam(); if (role === 'host') { l.ev.send(JSON.stringify({ k: 'go', ...plan })); countdown(l); } else page('wait'); };
-  l.ev.onmessage = (e) => { const m = JSON.parse(e.data); if (net) onNet(m); else if (m.k === 'go' && lk === l) { plan = { mode: m.mode, win: m.win }; countdown(l); } };
-  l.st.onmessage = (e) => { if (net) onNet(JSON.parse(e.data)); };
-  l.ev.onclose = () => { if (net && net.link === l.link) endNet('lost'); else if (lk === l) openLink('The connection was lost'); };
-  pc.onconnectionstatechange = () => { if (pc.connectionState !== 'failed') return; if (net && net.link === l.link) endNet('lost'); else if (lk === l) openLink("Couldn't connect. Are you on the same Wi-Fi? Some networks keep devices apart: try a phone's hotspot."); };
-  l.link = { send: (m) => { if (l.ev.readyState === 'open') l.ev.send(JSON.stringify(m)); }, stream: (m) => { if (l.st.readyState === 'open' && l.st.bufferedAmount < 60000) l.st.send(JSON.stringify(m)); }, close: () => pc.close() };
+  const pc = new RTCPeerConnection({ iceServers: [] }), l = { role, pc, seat: 0, code: '', page: '', ev: pc.createDataChannel('ev', { negotiated: true, id: 1 }), st: pc.createDataChannel('st', { negotiated: true, id: 2, ordered: false, maxRetransmits: 0 }) };
+  l.ev.onopen = () => {
+    if (lk !== l) return; stopCam(); if (role !== 'host') return page('wait');
+    joined.push(l); if (joined.length < (plan.mode === 'coop' ? plan.players : 2) - 1) { l.ev.send('{"k":"hold"}'); host(true); } else everyoneIn();
+  };
+  l.ev.onmessage = (e) => { const m = JSON.parse(e.data); if (net) onNet(m, l.seat); else if (lk !== l) return; else if (m.k === 'hold') page('hold'); else if (m.k === 'go') { plan = { mode: m.mode, win: m.win, players: m.players }; l.mine = m.seat; countdown(l); } };
+  l.st.onmessage = (e) => { if (net) onNet(JSON.parse(e.data), l.seat); };
+  const playing = () => !!net && net.links.some((o) => o.link === l.link);
+  l.ev.onclose = () => { if (playing()) lostFriend(l.seat, 'lost'); else if (lk === l || joined.includes(l)) openLink('The connection was lost'); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState !== 'failed') return; /* in a match it may still come back, see listen */ if (!playing()) if (lk === l || joined.includes(l)) failLink(l, NOWAY); };
+  l.link = { send: (m) => { try { if (l.ev.readyState === 'open') l.ev.send(JSON.stringify(m)); } catch { /* it is sent again with the positions */ } }, stream: (m) => { try { if (l.st.readyState === 'open' && l.st.bufferedAmount < 1500) l.st.send(JSON.stringify(m)); } catch { /* still busy with the last one: skip this, a newer one is coming */ } }, close: () => pc.close() };
   return l;
 }
 const gathered = (pc) => new Promise((done) => { if (pc.iceGatheringState === 'complete') return done(); pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') done(); }; setTimeout(done, 2500); });
-async function host() {
-  dropLink(); const l = lk = makePeer('host'); page('host'); await startCam();                // the camera first: with it allowed, the phone also tells its real address
+async function host(more, note = '') {
+  if (more !== true) dropLink(); const l = lk = makePeer('host'); page('host', note); await startCam();                // the camera first: with it allowed, the phone also tells its real address
   try { await l.pc.setLocalDescription(await l.pc.createOffer()); await gathered(l.pc); } catch { if (lk === l) openLink("This browser can't connect devices"); return; }
   if (lk !== l) return; l.code = packCode(l.pc.localDescription.sdp, 'o'); drawCode(/^http/.test(location.protocol) ? location.origin + location.pathname + '#j=' + l.code : 'SIDEOUT ' + l.code);
 }
 async function join(code) { dropLink(); lk = makePeer('join'); page('join'); if (code) onCode(code); else await startCam(); }
+const myName = (l) => l.pc.localDescription?.sdp.match(/a=ice-ufrag:(\S+)/)?.[1];
 /** A code was scanned, pasted or opened as a link. */
 async function onCode(text) {
   const l = lk; if (!l || l.busy) return; let c = null; try { c = unpackCode(text); } catch { /* not one of ours */ }
   if (!c) return say("That isn't a Side Out code"); if (c.v !== NETV) return say('Your games have different versions. Reload the page on both, with internet.');
-  if (c.kind !== (l.role === 'host' ? 'a' : 'o')) { if (c.name !== l.pc.localDescription?.sdp.match(/a=ice-ufrag:(\S+)/)?.[1]) say(l.role === 'host' ? 'That is a host code. Your friend has to tap Join' : 'That is a reply. You need the code of the host'); else say(''); return; }
-  l.busy = true; stopCam(); if (l.role === 'host') page('wait');                // before connecting: on a quick network the countdown can start at once, and nothing may replace it
+  if (c.kind !== (l.role === 'host' ? 'a' : 'o')) { if (c.name !== myName(l)) say(l.role === 'host' ? 'That is a host code. Your friend has to tap Join' : 'That is a reply. You need the code of the host'); else say(''); return; }
+  if (l.role === 'host' && c.re !== myName(l)) return say(joined.some((o) => o.name === c.re) ? '' : 'That reply is for an older code. Your friend has to scan this one'); // the first friend's screen may still be in view
+  l.busy = true; l.name = c.re; stopCam(); if (l.role === 'host') page('wait');                // before connecting: on a quick network the countdown can start at once, and nothing may replace it
   try {
     await l.pc.setRemoteDescription({ type: l.role === 'host' ? 'answer' : 'offer', sdp: c.sdp });
-    if (l.role === 'host') { setTimeout(() => { if (lk === l && l.ev.readyState !== 'open') openLink("Couldn't connect. Are you on the same Wi-Fi? Some networks keep devices apart: try a phone's hotspot."); }, 20000); return; }
+    if (l.role === 'host') { setTimeout(() => { if (lk === l && l.ev.readyState !== 'open') failLink(l, NOWAY); }, 20000); return; }
     await l.pc.setLocalDescription(await l.pc.createAnswer()); await gathered(l.pc);
-    if (lk !== l) return; l.code = packCode(l.pc.localDescription.sdp, 'a'); page('reply'); drawCode('SIDEOUT ' + l.code);
-  } catch { if (lk === l) openLink('That code no longer works. Start again on both.'); }
+    if (lk !== l) return; l.code = packCode(l.pc.localDescription.sdp, 'a', c.name); page('reply'); drawCode('SIDEOUT ' + l.code);
+  } catch { if (lk === l) failLink(l, 'That code no longer works. Start again on both.'); }
 }
 function drawCode(text) {
   const cv = $('qr'); if (!cv) return; const q = qrcode(0, 'L'); q.addData(text); q.make(); const n = q.getModuleCount(), k = 6, m = 4 * k; cv.width = cv.height = n * k + 2 * m;
@@ -3056,27 +3192,414 @@ async function readCam(l) {
 function countdown(l) {
   let n = 3; page('count'); const tick1 = () => {
     if (lk !== l) return; if (n) { const b = linkEl.querySelector('.num'); if (b) b.textContent = n; tone(440, 440, .1, .12, 'triangle'); n--; return setTimeout(tick1, 800); }
-    tone(880, 880, .25, .12, 'triangle'); lk = null; linkEl.hidden = true; startNet({ ...plan, host: l.role === 'host', link: l.link });
+    tone(880, 880, .25, .12, 'triangle'); const host = l.role === 'host', links = (host ? joined : [l]).map((o) => ({ seat: o.seat, link: o.link })); lk = null; joined = []; linkEl.hidden = true; startNet({ ...plan, host, links, seat: host ? 0 : l.mine });
   }; tick1();
 }
 if (/^#j=/.test(location.hash)) { const code = location.hash; history.replaceState(null, '', location.pathname + location.search); openLink(); join(code); } // opened by scanning a host's code
 // On a website: keep a copy on the device, so it also opens without internet and from the home screen
 if (/^http/.test(location.protocol)) { const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.json'; document.head.append(m); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); }
 
+// ---------- 6v6: six a side, with rotations, against the computer ----------
+// Built on the 3v3 rally: the same touches, the same referee. What is new is who stands where. Everybody has a role and a spot in the rotation (p.six), and
+// "me" is only the body you steer: taking over somebody else swaps the two, so the person stays where they are. Both teams run the same code, turned round by s.
+const LINEUP = ['S', 'OH', 'MB', 'OP', 'OH', 'MB'];        // on spots 1 (back right, serves) to 6, anticlockwise. A libero plays for whichever middle is in the back row
+const US6 = [setter, me, mate, newBody(0, 5), newBody(0, 5), newBody(0, 5)], THEM6 = [server, hitter, feeder, blocker, newBody(0, -5), newBody(0, -5)];
+const T6 = { us: { s: 1, bodies: US6, foe: 'them' }, them: { s: -1, bodies: THEM6, foe: 'us' } }; // set: who takes the second ball. run, plan: who digs, and where
+let serve6 = 'us', last6 = '', wish = null, mine6 = null, home6 = false, leapZ = 9, glow3 = 9; // whose serve, the phase a step ago, who you want to be as soon as you can, is this dig yours, walking to your spot by yourself, where you took off, seconds since you crossed the 3 m line
+const front6 = (p) => p.six.spot >= 2 && p.six.spot <= 4, L6 = (p) => p.six.role === 'L';
+/** Everyone's part of the net and the court: -1 left, 0 middle, 1 right, seen by their own team. */
+const lane6 = (p) => front6(p) && T6[p.six.team].stay && p.six.role !== 'MB' ? p.six.role === 'OH' ? 1 : -1 : ({ OH: front6(p) ? -1 : 0, MB: front6(p) ? 0 : -1, L: -1, OP: 1, S: 1 })[p.six.role];
+// stay: receiving with the setter on spot 1, the OH passes on the right (spot 2) and the OP waits on the left (spot 4). They hit from there, and only trade sides once the ball is over the net.
+const wing6 = (T, side) => T.bodies.find((p) => front6(p) && p.six.role !== 'MB' && lane6(p) === side); // who plays on the left (-1) or right (1) of the front row
+const find6 = (T, role, front) => T.bodies.find((p) => p.six.role === role && front6(p) === front);
+/** Back row players may only hit from behind the 3 m line, and the libero not at all. While you are in the air it is where you took off that counts. */
+const noHit = () => six() && !serveMode() && (L6(me) || (!front6(me) && (me.air ? leapZ : me.z) < 3));
+const LIFE6 = [...US6, ...THEM6].map((p) => [p, p.life]);   // everyone goes back to being themselves for the other modes
+const SPOT6 = { x: 1.6, z: 1.1 };                        // where each setter wants the pass
+const tempo6 = (o) => o.time ?? Math.sqrt(2 * (o.peak - 2.4) / G) + Math.sqrt(2 * Math.max(0, o.peak - hitHeight()) / G);
+
+/** The libero comes in for a middle in the back row, except when that middle serves. */
+function libero(T) {
+  for (const p of T.bodies) if (p.six.base === 'MB') {
+    const role = !front6(p) && !(p.six.spot === 1 && T6[serve6] === T) ? 'L' : 'MB'; if (role === p.six.role) continue;
+    p.six.role = role; p.life = role === 'L' ? T.libero : p.six.own;
+  }
+}
+function rotate(T) { for (const p of T.bodies) p.six.spot = p.six.spot === 1 ? 6 : p.six.spot - 1; }
+function sixStart() {
+  for (const [p, l] of LIFE6) { p.life = l; p.six = null; }
+  WIN = 25; serve6 = 'us'; last6 = ''; wish = null; guess = null; ourServe = false;
+  for (const k of ['us', 'them']) {
+    const T = T6[k]; T.libero ??= newLife(); T.set = T.run = T.plan = T.read = null;
+    T.bodies.forEach((p, i) => { const own = p.six ? p.six.own : p.life; p.life = own; p.six = { base: LINEUP[i], role: LINEUP[i], spot: i + 1, own, team: k }; Object.assign(p, { y: 0, vx: 0, vy: 0, vz: 0, air: false, diveT: 0, spike: false, block: false, went: false, dueT: 9, facing: T.s > 0 ? 0 : Math.PI }); setArm(p, 'idle'); });
+    libero(T);
+  }
+  for (const T of [T6.us, T6.them]) for (const p of T.bodies) { const [x, z] = wait6(T, p); p.x = x; p.z = z; }
+  serveNext(); syncSix();
+}
+/** The next serve: yours if you are the one on spot 1, otherwise the computer takes it. */
+function serveNext() {
+  const T = T6[serve6], p = T.bodies.find((q) => q.six.spot === 1); shot = null; mark = null; strike = null; called = tried = false; home6 = true;
+  for (const t of [T6.us, T6.them]) t.stay = t !== T && t.bodies.find((q) => q.six.role === 'S').six.spot === 1;
+  if (p === me) return weServe();
+  ourServe = false; const k = weighted(SERVES), pick = (a, b) => a + Math.random() * (b - a), v = FEEL.ballSpeed, side = Math.random() < .5 ? -1 : 1, s = T.s;
+  const to = weighted([{ w: 3, x: side * pick(2.6, 4), z: pick(6.6, 8.5) }, { w: 2, x: side * 1.45, z: pick(5.5, 7.5) }, { w: 1, x: pick(-3.5, 3.5), z: pick(2.6, 3.8) }, { w: 2, x: pick(-1.5, 1.5), z: pick(6.8, 8.4) }]);
+  shot = { who: p, serve: true, float: k.float, jump: k.jump, from: { x: s * pick(.5, 3.2), y: k.y, z: s * 9.1 }, to: { x: to.x, y: R, z: -s * to.z }, speed: pick(...k.v) * v, g: (G + k.spin) * v * v };
+  setPhase('ready');
+}
+function endSix() {
+  ball.blocked = false; ball.wide = 0; mark = null;
+  if (matchOver()) { shot = null; return setPhase('final'); }
+  if (callFor !== serve6) { serve6 = callFor; rotate(T6[serve6]); }              // side out: the team that wins the serve moves one spot on
+  libero(T6.us); libero(T6.them); serveNext(); syncSix();
+}
+
+/** Which play the setter runs with this pass: your call if somebody can hit it. The right side is the OP's: 7 and 8 in the front row, C from the back. */
+function plan6(good = dug >= 2) {
+  const right = front6(US6.find((p) => p.six.role === 'OP')) ? '7' : 'C'; let id = SET.call; if ('78C'.includes(id) && (right === 'C') !== (id === 'C')) id = right;
+  if (!good) id = '678C'.includes(id) ? right : '1';                             // a bad pass: high to one side
+  const can = (n) => { const p = hitter6(n); return p !== T6.us.set && !(p.diveT > 0 && phase === 'dug' && FEEL.diveTime - p.diveT > (fallTo(2.2) ?? 0) + .3); };
+  return can(id) ? id : [right, '1', good ? '5' : right, 'P'].find(can) ?? '1';
+}
+/** Whose ball a play is. */
+const hitter6 = (id) => '12'.includes(id) ? wing6(T6.us, -1) : '78'.includes(id) ? wing6(T6.us, 1) : find6(T6.us, 'PB'.includes(id) ? 'OH' : id === 'C' ? 'OP' : 'MB', '3456'.includes(id));
+function open6(id) { return !six() || !US6[0].six || !'78C'.includes(id) || front6(US6.find((p) => p.six.role === 'OP')) === (id !== 'C'); }
+
+/** Before the serve everybody stands in the order of the rotation. Receiving, three people pass and the setter hides behind the others. x, z per spot 1 to 6, for the setter on spot 1 to 6. */
+const RECEIVE = [
+  [[3.9, 7], [2.9, 5.9], [-1, 1.2], [-3.6, 1], [-2.9, 6.4], [0, 6.8]],
+  [[2.9, 6.4], [1.9, .9], [-2.9, 5.6], [-3.5, 1], [-3.9, 7.9], [0, 6.6]],
+  [[2.9, 6.4], [2.2, 1], [1.1, .9], [-2.9, 5.6], [0, 6.6], [1.4, 8.3]],
+  [[3.9, 7.8], [-2.9, 5.6], [-3.6, 1], [-4.2, .9], [0, 6.6], [2.8, 6.4]], // the front OH stacks left with the middle and the setter, and passes there
+  [[2.9, 6.4], [3.7, 1], [-2.9, 5.6], [-3.5, 1], [-2.7, 2.2], [0, 6.6]],
+  [[2.9, 6.4], [2.2, 1], [.6, 1.4], [-2.9, 5.8], [0, 6.6], [1, 2.6]]];
+const SERVING = [[2.6, 9.6], [2.2, .9], [0, .9], [-2.2, .9], [-2.7, 6.2], [0, 7.2]];
+function wait6(T, p) {
+  const serving = T6[serve6] === T, i = p.six.spot - 1, [x, z] = serving ? SERVING[i] : RECEIVE[T.bodies.find((q) => q.six.role === 'S').six.spot - 1][i];
+  return serving && !i ? [shot && shot.serve ? shot.from.x : T.s * x, T.s * z] : [T.s * x, T.s * z];
+}
+const before6 = () => ourServe || (!!shot && shot.serve && (phase === 'ready' || phase === 'feed'));
+
+/** The attack a team has to stop: where the ball will be hit, how soon, and whether it is a fast one. Null until it is set. */
+function threat(T) {
+  if (T === T6.us) return phase === 'feed' && shot && !shot.serve ? { x: shot.from.x + (shot.fool ??= rnd(.8)), left: shot.wait - phaseT, quick: shot.quick, back: Math.abs(shot.from.z) > 2.5 } : null;
+  if (phase === 'set') { const t = me.air && !me.hit ? meetTime() : null, b = at(t ?? setTo(meetHeight()) ?? 0); return { x: clamp(b.x + Math.tan(me.facing * FEEL.aimTurn) * b.z, -4.2, 4.2), left: t ?? 9, quick: strike && strike.quick, back: b.z > 2 }; } // they go up when you go up
+  return phase === 'assist' && strike ? { x: strike.x + strike.fool * 1.2, left: strike.wait - phaseT, quick: strike.quick } : null;
+}
+const REACH6 = 2.4, wallJump = () => Math.max(.2, FEEL.myBlock - REACH6), wallRise = () => Math.sqrt(2 * wallJump() / G);
+/** The front row against that attack: the middle and whoever is on that side close a double block, the third one drops back. */
+function wall(T, p, th, dt) {
+  const r = T.read ??= { react: lerp(.2, .4, Math.random()), err: rnd(.4), commit: Math.random() < .35 }, tx = th.x * T.s, side = Math.abs(tx) < 1.3 ? 0 : Math.sign(tx), l = lane6(p);
+  const quick = r.commit && l === 0 && find6(T6[T.foe], 'MB', true);              // guessed the quick: up with their middle, right or wrong
+  const seen = phaseT > r.react + (th.quick ? .14 : 0) + (l ? 0 : .04);
+  const go = (left, x) => { if (left <= wallRise() + r.err * .08 && left > 0 && Math.abs(p.x - x) < .9) { leap(p, wallJump()); p.block = true; p.vx *= .4; setArm(p, 'block'); } };
+  if (quick && quick.air && quick.spike && !p.jumped6) { p.jumped6 = true; return go(wallRise(), p.x); }
+  if (!seen) return runTo(p, p.x, T.s * .55, 3, dt);
+  if (l === 0 || l === side) { const x = T.s * (side ? tx + side * (l ? .34 : -.42) : tx) + r.err * (l ? .5 : 1); runTo(p, clamp(x, -4.3, 4.3), T.s * .55, 4.6, dt); setArm(p, 'ready'); return go(th.left, x); }
+  runTo(p, T.s * l * 2.9, T.s * 3, 4.4, dt); setArm(p, 'low');
+}
+/** Where everyone else goes: home on defence, or close behind their own hitter in case it comes back. */
+function spot6(T, p) {
+  const s = T.s, l = lane6(p), ours = T === T6.us, th = threat(T), x0 = th ? th.x * s : 0;
+  const own = ours ? ['set', 'assist'].includes(phase) : phase === 'feed' && !before6(), hx = own ? ours ? strike.x : shot.from.x : 0;
+  if (own) return [hx + (s * l * 3 - hx) * .5, s * (front6(p) ? 2.7 : l ? 4.6 : 6.2)];
+  if (front6(p)) return [s * l * 2.3, s * .8];
+  return l ? [s * (l * 2.9 + (Math.sign(x0) === l ? .5 : 0)), s * (th ? 5.6 : 6)] : [s * clamp(x0 * -.25, -1.2, 1.2), s * 7.5];
+}
+
+/** Run-ups while the second ball is up: everyone who can hit comes in, so nobody gives the play away. T: seconds until takeoff. */
+function run6(T, p, dt) {
+  const s = T.s, ours = T === T6.us, up = ours ? phase === 'dug' : phase === 'theirs', set = ours ? ['set', 'assist'].includes(phase) : phase === 'feed' && !before6();
+  if ((!up && !set) || p === T.set || L6(p)) return false;
+  const good = ours ? dug >= 2 : T.good, rise = attackRise(), mine = ours ? set ? strike.p === p : hitter6(plan6()) === p : shot && shot.who === p, tSet = up ? fallTo(2.4) ?? 0 : 0;
+  if (mine) {
+    let from, left;
+    if (!ours) { from = shot.from; left = set ? shot.wait - phaseT : tSet + shot.time; }
+    else if (set) { from = strike.from; left = strike.wait - phaseT; }
+    else { const n = nextSet(); from = n.to; left = (n.t ?? 0) + n.time; }
+    return comeIn(T, p, from, left - rise, true, dt);
+  }
+  if (set && !p.air) return false;                                               // it went to somebody else
+  const l = lane6(p), hi = { time: undefined, peak: hitHeight() + FEEL.highSet }, mb = p.six.role === 'MB';
+  if (mb && !good) return false;
+  const from = mb ? { x: s * .6, y: hitHeight(), z: s } : front6(p) ? { x: s * l * 3.2, y: hitHeight(), z: s * 1.05 } : { x: s * (l > 0 ? 3 : 0), y: hitHeight(), z: s * 1.6 };
+  return comeIn(T, p, from, tSet + (mb ? .3 : tempo6(hi)) - rise, mb, dt);
+}
+function comeIn(T, p, from, left, jump, dt) {
+  const s = T.s, back = !front6(p), z = s * Math.max(Math.abs(from.z) + .45, back ? 3.15 : 0), rise = attackRise(), d = Math.hypot(from.x - p.x, z - p.z); p.dueT = jump ? left : 9; // the back row takes off behind the 3 m line
+  p.facing += ((s > 0 ? 0 : Math.PI) - p.facing) * Math.min(1, dt * 12);
+  if (p.went) { runTo(p, p.x, p.z, 1, dt); return true; }
+  if (left <= .02) {
+    if (!jump || d > 1.6) return jump && left > -.3 ? (runTo(p, from.x, z, 7, dt), true) : false;
+    p.went = true; Object.assign(p, { vx: clamp((from.x - p.x) / rise, -3.5, 3.5), vz: clamp((from.z + s * .25 - p.z) / rise, -3.5, 3.5), spike: true }); leap(p, attackJump()); setArm(p, 'cock'); puff(p.x, .05, p.z, 6, 1.6, '#ffe0b8');
+    if (T === T6.us && strike && strike.p === p) strike.to = aim6(T, strike.from, strike.q); else if (T === T6.them && shot && shot.who === p) shot.to = aim6(T, shot.from, T.good ? .9 : .6);
+    return true;
+  }
+  if (d / 6.5 >= left - .05 || left < .35) { const v = Math.min(7, d / Math.max(.05, left)); p.vx = (from.x - p.x) / (d || 1) * v; p.vz = (z - p.z) / (d || 1) * v; p.x += p.vx * dt; p.z += p.vz * dt; if (left < .35 && jump) setArm(p, 'cock'); }
+  else { runTo(p, from.x * 1.06, s * Math.max(Math.abs(from.z) + 2.6, back ? 4.8 : 0), 5, dt); setArm(p, 'idle'); }
+  return true;
+}
+/** Where a computer player hits: the most open of a few spots it sees past the block, sometimes a tip. */
+function aim6(T, from, q) {
+  const s = T.s, foes = T6[T.foe].bodies, tip = Math.random() < .14; let best = -99, to = null;
+  for (let i = 0; i < 4; i++) {
+    const t = { x: (Math.random() * 2 - 1) * 4.1, y: R, z: -s * (tip ? 1.9 + Math.random() * 1.6 : 4.4 + Math.random() * 4) }, cut = lerp(from.x, t.x, from.z / (from.z - t.z));
+    const open = Math.min(...foes.map((p) => Math.hypot(p.x - t.x, p.z - t.z))), shut = !tip && foes.some((p) => Math.abs(p.z) < 1.2 && Math.abs(p.x - cut) < .55), n = Math.min(open, 3) - (shut ? 1.6 : 0) + Math.random() * 1.5;
+    if (n > best) { best = n; to = t; }
+  }
+  const e = lerp(1.8, .7, q) * (tip ? .5 : 1); to.x += rnd(e); to.z += rnd(e); to.tip = tip; return to;
+}
+
+/** One team's step, everyone but you. */
+function team6(T, dt) {
+  const s = T.s, ours = T === T6.us, wait = before6(), th = wait ? null : threat(T), coming = ours ? phase === 'in' : phase === 'hit' || phase === 'back';
+  for (const p of T.bodies) {
+    if (p === me) continue; fall(p, dt);
+    if (p.block) {
+      if (p.air) { p.x += p.vx * dt; p.vx *= Math.exp(-dt * 4); p.z += (s * .45 - p.z) * Math.min(1, dt * 9); p.facing = s > 0 ? 0 : Math.PI; setArm(p, 'block'); continue; }
+      p.block = false; setArm(p, 'idle');
+    }
+    p.z = s * Math.max(.42, p.z * s);                                          // nobody goes through the net
+    if (p.diveT || p.spike) { runTo(p, p.x, p.z, 1, dt); p.z = s * Math.max(.42, p.z * s); continue; }
+    if (p === T.run && coming) chase(p, T.plan, s, dt);
+    else if (p === T.set && phase === (ours ? 'dug' : 'theirs')) continue;         // see second6
+    else if (wait) { if (p.air || (phase === 'feed' && shot.who === p)) continue; const [x, z] = wait6(T, p); runTo(p, x, z, 5, dt); if (p.arm !== 'swing') setArm(p, front6(p) || T6[serve6] === T ? 'idle' : 'low'); }
+    else if (run6(T, p, dt)) continue;
+    else if (th && front6(p)) { wall(T, p, th, dt); if (p.air) continue; }
+    else if (coming) { if (p.six.role === 'S' && ours && phaseT < 2 && lastTouch.what === 'serve') runTo(p, s * SPOT6.x, s * SPOT6.z, 5.4, dt); else if (front6(p) && lastTouch.what !== 'serve' && !p.air) { const [x, z] = spot6(T, p); runTo(p, x, z, 4, dt); } else if (guess && guess.p === p) runTo(p, guess.x, guess.z, FEEL.passerRun, dt); else if (lastTouch.what === 'serve' && servingSide(T)) runTo(p, ...spot6(T, p), 5, dt); else runTo(p, p.x, p.z, 1, dt); if (!front6(p) && (p.arm !== 'dig' || p.armT > .4)) setArm(p, 'low'); }
+    else if (phase !== 'final') { if (guess && guess.p === p) runTo(p, guess.x, guess.z, FEEL.passerRun, dt); else runTo(p, ...spot6(T, p), 5, dt); if ((p.arm !== 'dig' && p.arm !== 'swing' && p.arm !== 'poke' && p.arm !== 'set') || p.armT > .4) setArm(p, th || ['dug', 'theirs'].includes(phase) ? front6(p) ? 'ready' : 'low' : 'idle'); }
+    if (!p.diveT) { const a = clamp(Math.atan2(ball.x - p.x, Math.max(.5, (p.z - ball.z) * s)), -.9, .9); p.facing += ((s > 0 ? a : Math.PI - a) - p.facing) * Math.min(1, dt * 10); }
+  }
+}
+const servingSide = (T) => T6[serve6] === T;
+
+/** Who takes the second ball: the setter, or if they had the first one, whoever is closest. */
+function choose6(T, first) {
+  const S = T.bodies.find((p) => p.six.role === 'S'), t = fallTo(2.2), b = t === null ? ball : at(t), far = (p) => Math.hypot(p.x - b.x, p.z - b.z) + (p.diveT ? 6 : 0) + (p.six.role === 'OP' || L6(p) ? 0 : 1);
+  return S !== first && !(S.diveT && far(S) > 7) ? S : T.bodies.filter((p) => p !== first && (p !== me || p === S)).sort((a, c) => far(a) - far(c))[0];
+}
+/** Runs under the second ball and plays it. Returns 'hands' or 'arms' at the touch. */
+function second6(T, dt) {
+  const p = T.set, s = T.s; if (!p || p === me || p.air && p.block) return null;
+  const jump = T === T6.us && dug === 3 && !tried, high = jump ? SET_FROM : 2.2, t = fallTo(high), b = t === null ? ball : at(t), run = FEEL.mateRun, late = !p.air && (t === null || Math.hypot(b.x - p.x, b.z - p.z) - .7 > run * t + .1);
+  if (p.diveT) { runTo(p, p.x, p.z, 1, dt); return null; }
+  const lo = at(fallTo(1.05) ?? 0), q = late ? lo : b; if (!p.air) runTo(p, q.x + s * .05, s * Math.max(.5, (q.z * s) + .25), run, dt); else { p.x += clamp(b.x - p.x, -dt, dt); }
+  p.facing += ((s > 0 ? 0 : Math.PI) - p.facing) * Math.min(1, dt * 10);
+  if (jump && !late && !p.air && t !== null && t <= Math.sqrt(2 * SETTER_JUMP / G)) leap(p, SETTER_JUMP);
+  if (!late && t !== null && t < .35) setArm(p, 'set'); else if (T === T6.us && dug === 1 && !p.air && phaseT > .15) setArm(p, 'C7'.includes(plan6(false)) ? 'pointR' : 'pointL'); else if (p.arm !== 'dig') setArm(p, 'idle');
+  const d = Math.hypot(ball.x - p.x, ball.z - p.z); if (ball.vy >= 0) return null;
+  if (ball.y <= high && ball.y > 1.75 && d < .85) return 'hands';
+  if (ball.y < 1.15 && ball.y > .3 && d < 1.1 && !p.air) { reachFor(p); return 'arms'; }
+  return null;
+}
+/** A set on our side, by you or by the computer, for the play that is on. */
+function set6(p, hands, q, miss) {
+  const T = T6.us; T.set = p; if (!hands) dug = 1; else if (p === me) dug = Math.min(dug, 2);
+  const id = plan6(), who = hitter6(id), set = nextSet(), k = miss * (set.quick ? .2 : .6);
+  if (p === me) { set.to.x = clamp(set.to.x + rnd(k), -4.3, 4.3); set.to.z = Math.max(.6, set.to.z + rnd(k * .6)); }
+  if (!set.quick) { const need = Math.hypot(set.to.x - who.x, set.to.z + 1 - who.z) / FEEL.mateRun + .6 + (who.diveT ? FEEL.diveTime - who.diveT : 0), air = () => Math.sqrt(2 * Math.max(.05, set.peak - ball.y) / G) + Math.sqrt(2 * (set.peak - set.to.y) / G); if (!hands || CALLS[id].tempo === 'high') while (set.peak < 7 && air() < need) set.peak += .1; }
+  set.peak = Math.max(set.peak, ball.y + .1);
+  if (p === me) { if (hands) { setArm(me, 'set'); me.armT = 0; me.squash = -.06; } else reachFor(me); }
+  Object.assign(ball, launchSet(set), { g: G, shot: null, quick: set.quick, rise: set.rise }); touched('us', 'set'); trail = []; gold = false; called = tried = false;
+  strike = { p: who, human: false, q: lerp(.5, 1, q), x: set.to.x, from: set.to, wait: set.rise || fallTo(set.to.y) || .5, quick: set.quick, to: null, fool: rnd(.6) }; T6.them.read = null;
+  setPhase(who === me ? 'set' : 'assist');
+  if (p === me && q > .9) { pulse = { x: me.x, z: me.z, t: 0 }; tone(784, 1046, .12, .12, 'triangle'); } else tone(420, 300, .12, .12, 'triangle');
+  if (p === me) puff(ball.x, ball.y, ball.z, q > .9 ? 16 : 6, 2, q > .9 ? '#ffd23d' : '#fff');
+  return true;
+}
+/** Our second ball. As the setter it is yours when you stand under it, like in 3v3; as anybody else you have to call it. */
+function ourSecond(dt) {
+  const T = T6.us, asked = pressed.has('KeyE'), t0 = secondUp() ? fallTo(SET_HANDS) : null, away = t0 === null ? 99 : Math.hypot(at(t0).x - me.x, at(t0).z + .2 - me.z), job = T.set === me;
+  const under = job && !me.air && !me.diveT && !me.block && away < .8 && t0 < 1.2 && Math.hypot(me.vx, me.vz) < 4;
+  if (callable() && (asked || under)) { called = true; walked = !asked; T.was = T.set; T.set = me; dug = Math.min(dug, 2); tone(520, 780, .1, .12, 'triangle'); }
+  else if (called && asked) walked = false;
+  else if (called && walked && !me.air && away > 1.5) called = false;
+  if (called && setSecond()) return;
+  if (called && me.air && charging()) { called = false; if (T.was && T.was !== me) T.set = T.was; }
+  const up = !!leapt(), hers = hitter6(plan6()) === me && dug >= 2 && QUICK[CALLS[plan6()].place]; // up for a quick next to the setter: that is not going for the second ball
+  if (up && !called && !hers && (charging() || me.arm === 'swing' || me.arm === 'poke')) { tried = true; dug = 1; }
+  if (T.set === me && !called && (tooFar() || (tried && !up))) T.set = T.bodies.filter((p) => p !== passer && p !== me).sort((a, b) => Math.hypot(a.x - ball.x, a.z - ball.z) - Math.hypot(b.x - ball.x, b.z - ball.z))[0]; // you won't get there: somebody else saves it
+  if (called && tooFar()) { called = false; T.set = T.bodies.filter((p) => p !== passer && p !== me).sort((a, b) => Math.hypot(a.x - ball.x, a.z - ball.z) - Math.hypot(b.x - ball.x, b.z - ball.z))[0]; dug = 1; }
+  const how = second6(T, dt); if (how) { if (dug !== 3 && passer === me) rate(2); set6(T.set, how === 'hands', how === 'hands' ? dug === 3 ? 1 : .8 : .5, 0); }
+}
+/** They kept it up: who sets, and what they run. Off a good pass anything, off a bad one a high ball. */
+function theirPlay(digger) {
+  const T = T6.them, pick = (a, b) => a + Math.random() * (b - a), t = fallTo(2.2) ?? .5, b = at(t); T.set = choose6(T, digger); T.good = Math.hypot(b.x + SPOT6.x, b.z + SPOT6.z) < 1.5 && T.set.six.role === 'S'; surprise = false; T6.us.read = null;
+  const opt = (role, front, name, x, z, peak, w, quick) => { const p = front && role !== 'MB' ? wing6(T, role === 'OH' ? -1 : 1) : find6(T, role, front); if (!p || p.six.role === 'S' || p === T.set || (quick && !T.good)) return null; const o = { p, name, quick, w, from: { x: -x, y: hitHeight(), z: -z }, peak: Math.max(peak, hitHeight() + .15) }; o.time = tempo6({ peak: o.peak }); return Math.hypot(p.x - o.from.x, p.z - o.from.z) / 6.2 + (p.diveT ? FEEL.diveTime - p.diveT : 0) <= t + o.time - attackRise() + .15 ? o : null; };
+  const o = weighted([opt('OH', true, 'high', -3.2, 1, 5, 3), opt('OH', true, 'shoot', -3.4, 1, hitHeight() + .4, 2, true), opt('MB', true, 'quick', pick(.2, .8), .9, hitHeight() + .15, 2.5, true), opt('OP', true, 'high', 3.2, 1, 5, 2.5), opt('OP', false, 'C', 2.9, 1.7, 4.8, 1.5), opt('OH', false, 'pipe', 0, 1.7, 4.6, 1.5)])
+    ?? { p: wing6(T, -1) === T.set ? find6(T, 'MB', true) : wing6(T, -1), name: 'high', from: { x: 3.1, y: hitHeight(), z: -1 }, peak: 6, time: tempo6({ peak: 6 }) };
+  shot = { who: o.p, serve: false, jump: attackJump(), tip: false, name: o.name, quick: !!o.quick, from: o.from, peak: o.peak, time: o.time, to: null, speed: (o.quick ? pick(16.5, 19) : pick(15.5, 18.5)) * FEEL.ballSpeed, g: (G + 4) * FEEL.ballSpeed ** 2 };
+  setPhase('theirs');
+}
+/** Their second ball and their hit. */
+function theirAttack6(dt) {
+  if (phase === 'theirs') {
+    const how = second6(T6.them, dt); if (!how) return;
+    if (how === 'arms') { T6.them.good = false; if (shot.quick || shot.peak < 5) Object.assign(shot, { quick: false, name: 'high', peak: 5.4 }); }
+    const air = () => Math.sqrt(2 * Math.max(.05, shot.peak - ball.y) / G) + Math.sqrt(2 * (shot.peak - shot.from.y) / G); shot.peak = Math.max(shot.peak, ball.y + .1);
+    if (!shot.quick) { const p = shot.who, need = Math.hypot(shot.from.x - p.x, shot.from.z - p.z) / 6 + .55 + (p.diveT ? FEEL.diveTime - p.diveT : 0); while (shot.peak < 7 && air() < need) shot.peak += .1; }
+    Object.assign(ball, lob(ball, shot.from, shot.peak), { blocked: false }); touched('them', 'set'); shot.wait = air(); T6.us.read = null; setPhase('feed'); setArm(T6.them.set, 'set'); trail = []; tone(420, 220, .08, .1); return;
+  }
+  const p = shot.who, left = shot.wait - phaseT;
+  if (left < .75 && shot.to) { const a = Math.atan2(shot.to.x - p.x, -(shot.to.z - p.z)), turn = a < 0 ? a + 2 * Math.PI : a; p.facing += (turn - p.facing) * Math.min(1, dt * 12); if (left < .22 && shot.to.tip) setArm(p, 'tip'); }
+  if (left > 0) return;
+  if (p.air && Math.hypot(p.x - ball.x, p.z - ball.z) < 1.2 && shot.to) { if (Math.random() < .5) shot.to = aim6(T6.them, shot.from, T6.them.good ? .9 : .6); shot.tip = shot.to.tip; Object.assign(ball, shot.from, fire(shot)); setArm(p, shot.tip ? 'poke' : 'swing'); if (shot.tip) tone(520, 340, .08, .2); else { smack(.55); shake = .25; } }
+  else { // nobody got there: over it goes, somehow
+    if (ball.y > 1.15) return; const h = T6.them.bodies.find((q) => q !== T6.them.set && !q.air && Math.hypot(q.x - ball.x, q.z - ball.z) < 1.4); if (!h) return;
+    reachFor(h); Object.assign(ball, lob(ball, { x: rnd(3), y: R, z: 6 + rnd(1.5) }, 5.5), { shot: null }); shot.tip = true; tone(170, 70, .14, .4);
+  }
+  touched('them', 'hit'); trail = []; setPhase('in');
+}
+/** A teammate hits your side's set. If they never got to it, whoever is under it bumps it over, see saveSet. */
+function ourHit6() {
+  const { p, from } = strike, left = strike.wait - phaseT; if (p.air && strike.to && strike.to.tip && left < .22) setArm(p, 'tip');
+  if (p.air && strike.to && left < .6) p.facing += (clamp(Math.atan2(strike.to.x - p.x, p.z - strike.to.z), -.8, .8) - p.facing) * .08;
+  if (left > 0 || left < -.12 || !p.air || Math.hypot(p.x - ball.x, p.z - ball.z) > 1.2) return;
+  if (!strike.to || Math.random() < .5) strike.to = aim6(T6.us, from, strike.q); /* half the time they see the block and change their mind */ const { to } = strike; setArm(p, to.tip ? 'poke' : 'swing'); p.vx *= .4; p.vz *= .3;
+  Object.assign(ball, fire({ from: ball, to, speed: lerp(12, 20, strike.q) + rnd(1.5), g: G + 4, tip: to.tip }), { shot: to.tip ? 'tip' : 'spike' });
+  if (to.tip) tone(520, 340, .08, .2); else { smack(.6); shake = .3; puff(ball.x, ball.y, ball.z, 14, 3, '#fff'); }
+  touched('us', 'hit'); surprise = false; trail = []; setPhase('hit');
+}
+
+/** A hard hit they only just reach flies off their arms, like on the other side. Somebody may still run it down. */
+function shank(p, hit) {
+  if (!p.diveT) reachFor(p); passer = p; dug = 1; called = tried = false; touched('us', 'pass'); trail = []; ball.y = Math.max(ball.y, .3); ball.blocked = false; wobble = [rnd(1.8), rnd(1.8)];
+  Object.assign(ball, lob(ball, { x: ball.x + (Math.sign(hit.dx) || 1) * (3 + Math.random() * 2), y: R, z: ball.z + 1 + Math.random() * 3 }, 2.6 + Math.random() * 1.4), { g: G, shot: null }); tone(170, 70, .14, .4); shake = .2; puff(ball.x, ball.y, ball.z, 20, 4, '#fff'); setPhase('dug');
+}
+/** Who on this team digs the ball that is coming. */
+function dig6(T, slow) {
+  T.run = T.plan = null; if (phaseT < slow) return;
+  for (const p of T.bodies) { if (p === me || p.diveT || p.air) continue; const m = meetPlan(p, T.s); if (m) { if (lastTouch.what === 'serve' && (p.six.role === 'S' || (front6(p) && p.six.role !== 'OH'))) m.short += 1.2; if (!T.plan || m.short < T.plan.short) { T.plan = m; T.run = p; } } }
+}
+/** On our side: yours, or the computer's? Yours if you get there about as soon as anybody. If you then can't, they still go. */
+function ourDig(dt) {
+  const T = T6.us, spot = passSpot(); if (!spot) return;
+  if (leaveIt(.1)) { T.run = null; mateGoes = false; return; }
+  dig6(T, ball.blocked ? .08 : FEEL.mateReact);
+  const d = Math.hypot(spot.x - me.x, spot.z - me.z), my = me.air || me.diveT ? 9 : d - FEEL.runSpeed * .8 * spot.t, late = me.air ? airLeft() > spot.t - .1 : !me.diveT && d - FEEL.passReach - FEEL.diveRange > FEEL.runSpeed * spot.t;
+  const near = Math.min(...T.bodies.filter((p) => p !== me && !p.air && !p.diveT).map((p) => Math.hypot(spot.x - p.x, spot.z - p.z)), 99);
+  if (mine6 === null) mine6 = d < near + .5 && my < 1.2; else if (mine6 && late) mine6 = false; else if (!mine6 && d < .7 && near > 1) mine6 = true;
+  mateGoes = !mine6; if (mine6) T.run = null;
+}
+function theirDig(dt) {
+  const T = T6.them, serve = servedBall(); T.run = null; if (ball.z > 1 && phase !== 'back' && !ball.blocked && phaseT > 1.5) return;
+  if (!T.miss) { const a = Math.random() * 6.283, m = serve ? FEEL.misread * Math.sqrt(Math.random()) * lerp(.4, 1, Math.hypot(ball.vx, ball.vy, ball.vz) / 41.5) : 0; T.miss = { x: Math.cos(a) * m, z: Math.sin(a) * m, tip: ball.shot === 'tip' }; }
+  const land = at(fallTo(R) ?? 0), react = FEEL.passerReact + (T.miss.tip ? FEEL.passerTip * .7 : 0) + (surprise && !ball.blocked ? SURPRISE : 0);
+  if (land.z < 0 && (ball.blocked || isIn(land.x, land.z, .06))) { dig6(T, react); if (T.run && T.plan.t > .12) { T.plan.x += T.miss.x; T.plan.z += T.miss.z; } }
+  for (const p of T.bodies) {
+    if (p.air || (phase === 'back' && phaseT < FEEL.passerReact)) continue;
+    const hit = touching(ball, arms(p, 1), p); if (!hit) continue; if (serve && !p.diveT) hit.d += Math.hypot(p.vx, p.vz) * FEEL.onTheRun;
+    const speed = Math.hypot(ball.vx, ball.vy, ball.vz), spray = speed > 14 && hit.d > (p.diveT ? .25 : .6) + (serve ? .4 : surprise ? -.15 : .1), miss = p.diveT ? 1.7 : hit.d * 1.2;
+    ball.y = Math.max(ball.y, .3); if (!p.diveT) reachFor(p); touched('them', 'dig'); strike = null; plays++; gold = false; puff(ball.x, ball.y, ball.z, spray ? 20 : 10, spray ? 4 : 2, '#fff'); tone(170, 70, .14, .4); shake = Math.max(shake, .2);
+    if (spray) { Object.assign(ball, lob(ball, { x: ball.x + (Math.sign(hit.dx) || 1) * (3 + Math.random() * 2), y: R, z: ball.z - 2 - Math.random() * 3 }, 2.5 + Math.random()), { g: G, shot: null }); kills++; setPhase('dead'); phaseT = -.4; return; }
+    Object.assign(ball, lob(ball, { x: -SPOT6.x + rnd(miss), y: 2.2, z: -SPOT6.z - Math.abs(rnd(miss)) }, 4.8), { g: G, shot: null }); trail = []; return theirPlay(p);
+  }
+}
+/** A hit meets the hands of a block, on either side. */
+function block6(x0, y0, z0) {
+  if (!six() || lastTouch.what !== 'hit') return false;
+  if (phase === 'hit') return THEM6.some((p) => p.block && p.air && offBlock(p, p.y + REACH6, x0, y0, z0));
+  return phase === 'in' && US6.some((p) => touchBlockOf(p, x0, y0, z0));
+}
+
+function stepSix(dt) {
+  if (wish) switchTo(US6.find((p) => p.six === wish));
+  if (noHit() !== (glow3 < 9)) { glow3 = noHit() ? 0 : 9; } else if (glow3 < 8) glow3 += dt;
+  if (home6 && before6()) { // between points you walk to your place in the rotation, until you steer
+    if (steering()) home6 = false; else if (!ourServe) { const [x, z] = wait6(T6.us, me), dx = x - me.x, dz = z - me.z, d = Math.hypot(dx, dz), k = Math.min(1, d * 1.4) / (d || 1); me.hug = d > .06 && !me.diveT ? [dx * k * .75, dz * k * .75] : null; }
+  }
+  if (ourServe) return stepServe(dt);
+  if (phase !== last6) {
+    if (phase === 'dug') { T6.us.set = choose6(T6.us, passer); T6.us.was = null; strike = null; }
+    if (phase === 'dug' || phase === 'theirs') for (const p of T6[phase === 'dug' ? 'us' : 'them'].bodies) p.went = false;
+    if (phase === 'dug' || phase === 'theirs' || phase === 'feed') for (const p of [...US6, ...THEM6]) p.jumped6 = false;
+    if (phase === 'in') mine6 = null; if (phase === 'hit' || phase === 'back') T6.them.miss = null; last6 = phase;
+  }
+  for (const t of [T6.us, T6.them]) if (t.stay && ball.z * t.s < -1 && !before6() && (t.s > 0 ? ['hit', 'theirs', 'feed'] : ['in', 'dug', 'set', 'assist']).includes(phase)) t.stay = false; // over the net: now they trade
+  const z0 = ball.z;
+  if (phase === 'ready') {
+    const p = shot.who, s = Math.sign(shot.from.z); Object.assign(ball, { x: p.x, y: 1.2, z: p.z - s * .42, vx: 0, vy: 0, vz: 0, g: G, shot: null, quick: false }); setArm(p, 'hold'); crossings = 0;
+    if (phaseT > 2.2 && Math.abs(p.z) > 9.2) { const peak = shot.from.y + .9; ball.y = 1.5; const l = lob(ball, shot.from, peak); Object.assign(ball, l); shot.wait = l.vy / G + Math.sqrt(2 * (peak - shot.from.y) / G); setPhase('feed'); live = true; call = ''; setArm(p, 'set'); trail = []; gold = false; tone(300, 220, .08, .1); }
+  } else if (phase === 'feed' && shot.serve) {
+    const p = shot.who, left = shot.wait - phaseT; if (!p.air && left <= Math.sqrt(2 * shot.jump / G)) leap(p, shot.jump); if (left < .5) setArm(p, 'cock');
+    if (left <= 0) {
+      const ours = shot.from.z > 0; Object.assign(ball, shot.from, fire(shot)); touched(ours ? 'us' : 'them', 'serve'); ball.float = shot.float ? lerp(2.5, 5, Math.random()) : 0; ball.wob = 0; ball.wobAt = Math.random() * 6.3;
+      setArm(p, 'swing'); trail = []; smack(.5); shake = .2; surprise = false; setPhase(ours ? 'hit' : 'in');
+    }
+  } else if (phase === 'theirs' || phase === 'feed') theirAttack6(dt);
+  else if (phase === 'dug') ourSecond(dt);
+  else if (phase === 'assist') ourHit6();
+  if (phase === 'in') ourDig(dt); else mateGoes = false;
+  if ((phase === 'dead' || phase === 'over') && !live && phaseT > 1.5) { endSix(); pressed.clear(); released.clear(); return; }
+  readHit(); team6(T6.us, dt); team6(T6.them, dt); const up = me.air; moveRally(dt); if (me.air && !up) leapZ = me.z;
+  if (['set', 'assist', 'hit', 'dead'].includes(phase)) {
+    moveBall(dt); saveSet();
+    if (phase === 'hit' && ball.blocked && ball.z > .2 && ball.vz > 0) { setPhase('in'); trail = []; }
+  } else if (phase !== 'ready' && phase !== 'final') flyPass(dt);
+  if (phase === 'feed' && !live) setPhase('over');                               // a set of theirs that nobody hit, on the floor
+  if (phase === 'hit' || phase === 'back') theirDig(dt);
+  if (z0 * ball.z < 0 && !ball.blocked && (phase === 'in' || phase === 'hit')) { crossings++; longest = Math.max(longest, crossings); }
+  pressed.clear(); released.clear();
+}
+
+/** Take over somebody else, any time. Only in the middle of a serve it waits until the ball is hit. */
+const SWAP6 = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'air', 'arm', 'armT', 'facing', 'arch', 'squash', 'hands', 'life', 'diveT', 'spike', 'block', 'reachTo', 'six', 'went', 'dueT', 'jumped6'];
+function switchTo(p) {
+  if (!six() || !p || p === me || replay || phase === 'final') { wish = null; return; }
+  if ((ourServe && (phase !== 'wait' || toss.hold !== null)) || (phase === 'feed' && shot.serve && shot.who === p)) { wish = p.six; return syncSix(); }
+  wish = null; const turn = (q) => q === p ? me : q === me ? p : q, T = T6.us, z = me.air ? leapZ : 9;
+  for (const k of SWAP6) { const v = me[k]; me[k] = p[k]; p[k] = v; }
+  passer = turn(passer); T.set = turn(T.set); T.run = null; if (strike) strike.p = turn(strike.p); if (shot) shot.who = turn(shot.who); leapZ = front6(me) ? 9 : Math.max(3, me.z);
+  Object.assign(me, { hit: me.arm === 'swing' || me.arm === 'poke', key: null, jumpBuf: 0, hold: 0, step: null, lean: 0, hug: null, spike: false }); if (p.air && !p.block) { p.spike = true; p.went = true; if (strike && strike.p === p) strike.to = aim6(T, strike.from, strike.q); }
+  if (me.diveT) me.diveT ||= 0; called = tried = walked = false; mine6 = null; for (const f of fingers.values()) if (f.key) { held.delete(f.key); f.key = null; } held.delete('Space');
+  if (phase === 'set' || phase === 'assist') phase = strike.p === me ? 'set' : 'assist'; last6 = phase;
+  if (ourServe) { ourServe = false; const walk = home6; serveNext(); home6 = walk; } else if (phase === 'ready' && serve6 === 'us' && me.six.spot === 1) { shot = null; weServe(); }
+  if (phase === 'dug' && T.set === passer) T.set = choose6(T, passer);
+  pulse = { x: me.x, z: me.z, t: 0 }; tone(620, 880, .07, .08, 'triangle'); syncSix();
+}
+
+// The rotation, in the same place as the plays: six buttons laid out like your side of the court, the front row on top. Only one of the two is open at a time.
+const rotaEl = $('rota'), bRota = $('bRota'), KEY6 = { KeyU: 4, KeyI: 3, KeyO: 2, KeyJ: 5, KeyK: 6, KeyL: 1 }; let tabAt = 0;
+rotaEl.innerHTML = [4, 3, 2, 5, 6, 1].map((n) => `<button data-n="${n}"></button>`).join('');
+rotaEl.onclick = (e) => { const b = e.target.closest('button'); if (b) { b.blur(); switchTo(US6.find((p) => p.six.spot === +b.dataset.n)); } };
+bRota.onclick = () => { openRota(rotaEl.hidden); bRota.blur(); };
+function openRota(open) { rotaEl.hidden = !open; bRota.classList.toggle('on', open); if (open && !callsEl.hidden) openCalls(false); }
+function syncSix() {
+  if (!six()) return;
+  for (const b of rotaEl.children) { const p = US6.find((q) => q.six.spot === +b.dataset.n); b.textContent = p.six.role; b.classList.toggle('on', p === me); b.classList.toggle('next', p.six === wish); b.setAttribute('aria-label', `Play as ${p.six.role}`); }
+  bRota.querySelector('b').textContent = me.six.role; syncCalls();
+}
+/** Computer: hold Tab and press the key in the same place as the player, U I O for the front row, J K L for the back. A short press of Tab still opens the settings. */
+addEventListener('keydown', (e) => {
+  if (!six() || replay || drawer.classList.contains('open')) return;
+  if (e.code === 'Tab') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) { tabAt = performance.now(); rotaEl.dataset.was = rotaEl.hidden ? '' : '1'; openRota(true); } }
+  else if (tabAt && KEY6[e.code]) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) { switchTo(US6.find((p) => p.six.spot === KEY6[e.code])); tabAt = 1; } }
+}, true);
+addEventListener('keyup', (e) => { if (e.code !== 'Tab' || !tabAt) return; const quick = tabAt > 1 && performance.now() - tabAt < 220; tabAt = 0; if (!rotaEl.dataset.was) openRota(false); if (quick) openDrawer(true); }, true);
+addEventListener('blur', () => { tabAt = 0; });
+const shirt6 = (p) => p.six.team === 'them' ? L6(p) ? '#ffc2d4' : '#ff5a4d' : p === me ? SEATS[0] : L6(p) ? '#9cc9ff' : CPU; // the libero wears a lighter shirt
+/** The 3 m line lights up while you are a back row player in front of it: no hitting from there. */
+function drawThree() {
+  if (!six() || glow3 > 8 || !MODE || replay || before6() || !live || L6(me)) return;
+  const o = Math.exp(-glow3 * 2.2), z = 3 + Math.sin(glow3 * 34) * .07 * o; line([-4.5, 0, z], [4.5, 0, z], .2 + .2 * o, '#ffd23d50'); line([-4.5, 0, z], [4.5, 0, z], .09, '#ffd23d');
+}
+
 // ---------- loop ----------
 let last = performance.now(), acc = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now;
+  const dt = Math.min(net ? .25 : .05, Math.max(0, now - last) / 1000); last = now; // together, a slow moment is caught up with, or the two games drift apart
   const d = ball.y - me.y - standReach();
   const focus = false && me.air && !me.hit && hittable() && d < 1.3 && d > -FEEL.reach && Math.hypot(ball.x - me.x, ball.z - me.z) < 1.7;
   slow += ((focus ? FEEL.slowmo : 1) - slow) * Math.min(1, dt * (focus ? 22 : 12));
   if (touch) coastPanel();
   if (!MODE) { draw(dt); return; }
   if (replay) return play(dt);
-  if (touch) syncPad(); else syncKeys(); if (paused()) { draw(dt); return; }
-  if (freeze > 0) freeze -= dt;
-  else for (acc += dt * slow; acc >= DT && freeze <= 0; acc -= DT) { if (net) movePups(DT); step(DT); if (net) tellBall(); }
+  if (touch) syncPad(); else syncKeys(); syncPicks(); if (paused()) { draw(dt); return; }
+  if (net) listen();
+  if (net && net.quiet) acc = 0;
+  else if (freeze > 0) freeze -= dt;
+  else for (acc += dt * slow; acc >= DT && freeze <= 0; acc -= DT) { if (!net) step(DT); else try { movePups(DT); step(DT); if (net) tellBall(); } catch (e) { console.error(e); } } // whatever goes wrong here, keep talking
   if (net) stream(dt); film(dt); draw(dt); drawSpeed(dt);
 }
 requestAnimationFrame(frame);
